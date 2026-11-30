@@ -284,3 +284,9 @@ on conflict (level_number) do update set
   title = excluded.title,
   description = excluded.description;
 
+-- 21. Schema & Table Grants for Supabase Roles
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+

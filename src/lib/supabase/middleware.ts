@@ -42,6 +42,16 @@ export async function updateSession(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
+  // Protect student routes (require student session cookie)
+  if (pathname.startsWith("/student")) {
+    const studentToken = request.cookies.get("monsakun_student_session")?.value;
+    if (!studentToken) {
+      const joinUrl = request.nextUrl.clone();
+      joinUrl.pathname = "/join";
+      return NextResponse.redirect(joinUrl);
+    }
+  }
+
   // Protect teacher routes
   if (!user && pathname.startsWith("/teacher")) {
     const loginUrl = request.nextUrl.clone();
