@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Play, Sparkles } from "lucide-react";
+import { Play } from "lucide-react";
 import {
   BalloonSticker,
   CloudSticker,

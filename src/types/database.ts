@@ -521,6 +521,7 @@ export interface Database {
           last_completed_at: string | null;
           rank: number;
         };
+        Relationships: [];
       };
     };
     Functions: {
@@ -530,6 +531,14 @@ export interface Database {
         };
         Returns: boolean;
       };
+    };
+    Enums: {
+      classroom_status: ClassroomStatus;
+      level_status: LevelStatus;
+      level_progress_status: LevelProgressStatus;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
     };
   };
 }

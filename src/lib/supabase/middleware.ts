@@ -2,8 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Updates auth session tokens in request/response cookies.
- * Called from root middleware.
+ * Updates auth session tokens in request/response cookies
+ * and enforces route protection for /teacher/*, /login, and /register.
  */
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -36,8 +36,25 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Refresh auth session
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { pathname } = request.nextUrl;
+
+  // Protect teacher routes
+  if (!user && pathname.startsWith("/teacher")) {
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/login";
+    return NextResponse.redirect(loginUrl);
+  }
+
+  // Redirect authenticated teachers away from auth pages
+  if (user && (pathname === "/login" || pathname === "/register")) {
+    const dashboardUrl = request.nextUrl.clone();
+    dashboardUrl.pathname = "/teacher/dashboard";
+    return NextResponse.redirect(dashboardUrl);
+  }
 
   return supabaseResponse;
 }

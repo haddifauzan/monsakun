@@ -16,6 +16,35 @@ export const teacherLoginSchema = z.object({
 export type TeacherLoginFormValues = z.infer<typeof teacherLoginSchema>;
 
 /**
+ * Teacher Registration Schema
+ */
+export const teacherRegisterSchema = z
+  .object({
+    fullName: z
+      .string()
+      .trim()
+      .min(2, "Nama lengkap minimal 2 karakter.")
+      .max(120, "Nama lengkap maksimal 120 karakter."),
+    email: z
+      .string()
+      .trim()
+      .min(1, "Email wajib diisi.")
+      .email("Format email tidak valid."),
+    password: z
+      .string()
+      .min(6, "Kata sandi minimal 6 karakter."),
+    confirmPassword: z
+      .string()
+      .min(1, "Konfirmasi kata sandi wajib diisi."),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Konfirmasi kata sandi tidak cocok.",
+    path: ["confirmPassword"],
+  });
+
+export type TeacherRegisterFormValues = z.infer<typeof teacherRegisterSchema>;
+
+/**
  * Student Join Classroom Schema
  */
 export const studentJoinSchema = z.object({
