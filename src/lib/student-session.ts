@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { StudentSession } from "@/types";
 
@@ -12,6 +13,7 @@ export const STUDENT_SESSION_COOKIE = "monsakun_student_session";
 export async function getStudentSession(): Promise<
   (StudentSession & { createdAt: string; teacherName: string }) | null
 > {
+  await connection();
   const cookieStore = await cookies();
   const token = cookieStore.get(STUDENT_SESSION_COOKIE)?.value;
 

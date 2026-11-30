@@ -12,9 +12,7 @@ export const classroomSchema = z.object({
   description: z
     .string()
     .trim()
-    .max(300, "Deskripsi maksimal 300 karakter.")
-    .optional()
-    .default(""),
+    .max(300, "Deskripsi maksimal 300 karakter."),
 });
 
 export type ClassroomFormValues = z.infer<typeof classroomSchema>;

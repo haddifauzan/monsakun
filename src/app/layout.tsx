@@ -29,9 +29,13 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${fredoka.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans antialiased bg-background text-foreground">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col font-sans antialiased bg-background text-foreground"
+      >
         {children}
       </body>
     </html>
