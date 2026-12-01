@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpen, Eye, Lightbulb, Loader2, Trash2 } from "lucide-react";
+import { BookOpen, Eye, Lightbulb, Loader2, Pencil, Trash2 } from "lucide-react";
 import {
   MAX_QUESTIONS_PER_LEVEL,
   MIN_QUESTIONS_PER_LEVEL,
@@ -19,12 +20,14 @@ export interface AttachedLevelQuestionItem {
 }
 
 interface SortableLevelQuestionListProps {
+  classroomId: string;
   levelId: string;
   levelNumber: number;
   initialItems: AttachedLevelQuestionItem[];
 }
 
 export function SortableLevelQuestionList({
+  classroomId,
   levelId,
   levelNumber,
   initialItems,
@@ -160,6 +163,16 @@ export function SortableLevelQuestionList({
               </div>
 
               <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                {!q.isDefault && (
+                  <Link
+                    href={`/teacher/classrooms/${classroomId}/levels/${levelId}/questions/${q.id}/edit`}
+                    className="h-8 px-3 rounded-lg border border-[#6827C7]/40 bg-white text-xs font-semibold text-[#6827C7] inline-flex items-center gap-1.5 hover:bg-[#EFEAF9]"
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                    <span>Edit</span>
+                  </Link>
+                )}
+
                 <button
                   type="button"
                   onClick={() => setPreviewQuestion(q)}

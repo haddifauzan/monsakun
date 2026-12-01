@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { AlertCircle, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, CheckCircle2, Plus } from "lucide-react";
 import { getAuthenticatedTeacher } from "@/lib/teacher-auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { TeacherSidebarLayout } from "@/components/teacher/teacher-sidebar-layout";
@@ -335,16 +335,29 @@ async function LevelDetailContent({
               </p>
             </div>
 
-            <DefaultQuestionPickerDrawer
-              levelId={level.id}
-              levelNumber={level.level_number}
-              currentQuestionCount={questionCount}
-              attachedQuestionIds={attachedItems.map((i) => i.question.id)}
-              defaultQuestions={defaultQuestions}
-            />
+            <div className="flex flex-wrap items-center gap-2">
+              <DefaultQuestionPickerDrawer
+                levelId={level.id}
+                levelNumber={level.level_number}
+                currentQuestionCount={questionCount}
+                attachedQuestionIds={attachedItems.map((i) => i.question.id)}
+                defaultQuestions={defaultQuestions}
+              />
+
+              {!isFull && (
+                <Link
+                  href={`/teacher/classrooms/${classroom.id}/levels/${level.id}/questions/new`}
+                  className="h-9 px-4 rounded-xl bg-[#6827C7] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#521BA3] transition-colors"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Buat Soal Mandiri</span>
+                </Link>
+              )}
+            </div>
           </div>
 
           <SortableLevelQuestionList
+            classroomId={classroom.id}
             levelId={level.id}
             levelNumber={level.level_number}
             initialItems={attachedItems}

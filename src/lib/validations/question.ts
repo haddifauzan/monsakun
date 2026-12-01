@@ -40,9 +40,8 @@ export const questionSchema = z.object({
   hint: z
     .string()
     .trim()
-    .max(300, "Petunjuk maksimal 300 karakter.")
-    .optional()
-    .nullable(),
+    .min(5, "Petunjuk (hint) wajib diisi minimal 5 karakter.")
+    .max(300, "Petunjuk maksimal 300 karakter."),
   cards: z
     .array(questionCardSchema)
     .min(5, "Soal harus memiliki minimal 5 opsi kartu.")
