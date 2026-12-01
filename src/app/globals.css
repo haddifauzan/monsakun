@@ -15,6 +15,7 @@
 
   /* MONSAKUN Brand Color System */
   --color-brand-purple: #A51BB4;
+  --color-brand-primary: #A51BB4;
   --color-brand-violet: #6827C7;
   --color-brand-yellow: #FFC928;
   --color-brand-yellow-shade: #D9A400;
@@ -24,6 +25,14 @@
   --color-brand-bg: #F7F5FC;
   --color-brand-text: #333344;
   --color-brand-muted: #777788;
+  --color-brand-muted-strong: #6B6B7D;
+  --color-brand-primary-ink: #8A1597;
+  --color-brand-coral-ink: #C93636;
+  --color-brand-blue-ink: #2468BD;
+  --color-brand-green-ink: #0B7D5D;
+  --color-brand-yellow-ink: #8A6100;
+  --color-brand-border: #E4DFF0;
+  --color-brand-disabled: #EDEBF2;
 
   /* MONSAKUN Brand Tint Palette */
   --color-brand-purple-100: #F3D9F6;
@@ -32,6 +41,19 @@
   --color-brand-coral-100: #FDE0E0;
   --color-brand-blue-100: #DCEBFC;
   --color-brand-green-100: #D5F4EA;
+  --color-tint-primary: #F6E6F8;
+  --color-tint-violet: #EDE5FA;
+  --color-tint-yellow: #FFF4CC;
+  --color-tint-coral: #FDE8E8;
+  --color-tint-blue: #E6F0FD;
+  --color-tint-green: #DDF5EE;
+
+  /* Student UI Shadows & Animations */
+  --shadow-sticker: 0 6px 0 rgba(51, 51, 68, 0.12);
+  --shadow-sticker-hover: 0 8px 0 rgba(51, 51, 68, 0.16);
+  --shadow-btn-press: 0 4px 0 rgba(51, 51, 68, 0.20);
+  --animate-wiggle: monsakun-wiggle 280ms ease-in-out;
+  --animate-pop-in: monsakun-pop-in 160ms ease-out;
 
   /* Card and Component Radii */
   --radius-card-student: 1.75rem;
@@ -155,5 +177,42 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+.student-shell-bg {
+  background: linear-gradient(180deg, #A51BB4 0%, #6827C7 100%);
+}
+
+.student-btn {
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+}
+.student-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.student-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(51, 51, 68, 0.20) !important;
+}
+
+@keyframes monsakun-wiggle {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@keyframes monsakun-pop-in {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-btn,
+  .animate-wiggle,
+  .animate-pop-in {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -263,3 +263,121 @@ export function BalloonSticker({ className, ...props }: StickerProps) {
     </svg>
   );
 }
+
+export function ButterflySticker({ className, ...props }: StickerProps) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      {/* Wings */}
+      <ellipse
+        cx="30"
+        cy="40"
+        rx="20"
+        ry="18"
+        transform="rotate(-15 30 40)"
+        fill="#438FE8"
+      />
+      <ellipse
+        cx="70"
+        cy="40"
+        rx="20"
+        ry="18"
+        transform="rotate(15 70 40)"
+        fill="#438FE8"
+      />
+      <ellipse
+        cx="33"
+        cy="64"
+        rx="15"
+        ry="13"
+        transform="rotate(15 33 64)"
+        fill="#6DB8FF"
+      />
+      <ellipse
+        cx="67"
+        cy="64"
+        rx="15"
+        ry="13"
+        transform="rotate(-15 67 64)"
+        fill="#6DB8FF"
+      />
+      {/* Wing dots */}
+      <circle cx="27" cy="38" r="5" fill="#FFC928" />
+      <circle cx="73" cy="38" r="5" fill="#FFC928" />
+      {/* Body */}
+      <rect x="43" y="28" width="14" height="48" rx="7" fill="#19B98C" />
+      {/* Face */}
+      <ellipse cx="47" cy="43" rx="2" ry="3.2" fill="#1E1E2C" />
+      <ellipse cx="53" cy="43" rx="2" ry="3.2" fill="#1E1E2C" />
+      <path
+        d="M47.5 50 Q50 53 52.5 50"
+        stroke="#1E1E2C"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function DuckSticker({ className, ...props }: StickerProps) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      {/* Feet */}
+      <ellipse cx="42" cy="84" rx="9" ry="5" fill="#1E1E2C" />
+      <ellipse cx="64" cy="84" rx="9" ry="5" fill="#1E1E2C" />
+      {/* Body */}
+      <ellipse cx="56" cy="64" rx="28" ry="19" fill="#FFC928" />
+      {/* Head */}
+      <circle cx="42" cy="40" r="20" fill="#FFC928" />
+      {/* Beak */}
+      <ellipse cx="22" cy="44" rx="10" ry="5.5" fill="#FF7A3D" />
+      {/* Face */}
+      <ellipse cx="38" cy="37" rx="2.8" ry="4" fill="#1E1E2C" />
+      <ellipse cx="48" cy="37" rx="2.8" ry="4" fill="#1E1E2C" />
+    </svg>
+  );
+}
+
+export function MoonSticker({ className, ...props }: StickerProps) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M64 20 C42 20 24 38 24 60 C24 78 38 90 58 90 C70 90 80 84 85 75 C70 78 54 68 54 50 C54 38 58 28 64 20 Z"
+        fill="#FFC928"
+      />
+      {/* Sleepy hat */}
+      <path d="M48 22 Q64 8 76 26 Z" fill="#438FE8" />
+      <circle cx="76" cy="26" r="5" fill="#FF79B0" />
+      {/* Closed eyes */}
+      <path
+        d="M36 56 Q40 60 44 56"
+        stroke="#1E1E2C"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M48 64 Q52 68 56 64"
+        stroke="#1E1E2C"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}

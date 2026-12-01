@@ -1,9 +1,22 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { CheckCircle2, Star, Target } from "lucide-react";
 import { getStudentSession } from "@/lib/student-session";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { StarSticker } from "@/components/common/kawaii-stickers";
-import { StudentProfileModal } from "@/components/student/student-profile-modal";
+import { getStudentProgressSnapshot } from "@/lib/student-progress";
+import {
+  CloudSticker,
+  FlowerSticker,
+  StarSticker,
+} from "@/components/common/kawaii-stickers";
+import { ContinuePlayingStrip } from "@/components/student/continue-playing-strip";
+import { StudentMenuGrid } from "@/components/student/student-menu-grid";
+
+export const metadata: Metadata = {
+  title: "Beranda Siswa — MONSAKUN",
+  description:
+    "Pilih level, lanjutkan menyusun soal cerita matematika, dan pantau poin kelasmu di MONSAKUN.",
+};
 
 async function StudentDashboardContent() {
   const session = await getStudentSession();
@@ -11,59 +24,121 @@ async function StudentDashboardContent() {
     redirect("/join");
   }
 
-  const admin = createAdminClient();
-  const { data: progressRows } = await admin
-    .from("question_progress")
-    .select("best_score, is_completed")
-    .eq("student_id", session.id);
-
-  const totalScore = (progressRows || []).reduce(
-    (sum, row) => sum + (row.best_score || 0),
-    0
+  const snapshot = await getStudentProgressSnapshot(
+    session.id,
+    session.classroomId
   );
-  const completedQuestions = (progressRows || []).filter(
-    (row) => row.is_completed
-  ).length;
-
-  const joinedDate = new Date(session.createdAt).toLocaleDateString("id-ID", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
 
   return (
-    <div className="min-h-screen bg-[#9B17AC] text-white">
-      <header className="w-full max-w-5xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-        <div className="inline-flex items-center gap-2.5">
-          <StarSticker className="w-8 h-8" />
-          <span className="font-bold text-2xl tracking-wide text-white">
-            MONSAKUN
-          </span>
+    <div className="space-y-6 pb-8">
+      {/* Welcome Row on Purple Canvas (design.md D.2) */}
+      <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-violet text-white text-sm font-semibold mb-2">
+            <span>{session.classroomName}</span>
+          </div>
+          <h1 className="text-3xl sm:text-[42px] font-bold text-white leading-tight">
+            Halo, {session.name}!
+          </h1>
+          <p className="text-lg sm:text-xl text-white/90 mt-1">
+            Ayo susun soal cerita matematika hari ini!
+          </p>
         </div>
 
-        <StudentProfileModal
-          name={session.name}
-          classroomName={session.classroomName}
-          joinedDate={joinedDate}
-          totalScore={totalScore}
-          completedQuestions={completedQuestions}
-        />
-      </header>
+        {/* Decorative welcome stickers (max 3, hidden on small phones) */}
+        <div className="hidden sm:flex items-center gap-3" aria-hidden="true">
+          <CloudSticker className="w-[58px] h-[58px]" />
+          <StarSticker className="w-[62px] h-[62px]" />
+          <FlowerSticker className="w-[54px] h-[54px]" />
+        </div>
+      </section>
 
-      <main className="max-w-5xl mx-auto px-5 sm:px-8 py-6" />
+      {/* Continue Playing Strip */}
+      <ContinuePlayingStrip
+        publishedLevelsCount={snapshot.publishedLevelsCount}
+        allCompleted={snapshot.allCompleted}
+        activeLevelNumber={snapshot.activeLevelNumber}
+        completedQuestions={snapshot.completedQuestions}
+        continueTarget={snapshot.continueTarget}
+      />
+
+      {/* White Rounded Panel holding 2x2 Grid of Menu Tiles */}
+      <StudentMenuGrid
+        hasPublishedLevels={snapshot.publishedLevelsCount > 0}
+        nextLevelQuestionId={snapshot.continueTarget?.levelQuestionId ?? null}
+      />
+
+      {/* Progress Summary Row: 3 Stat Chips */}
+      <section
+        aria-label="Ringkasan Progres"
+        className="grid grid-cols-1 sm:grid-cols-3 gap-4"
+      >
+        <div className="bg-white rounded-2xl px-5 py-4 border-2 border-brand-border shadow-[0_6px_0_rgba(51,51,68,0.12)] flex items-center gap-3.5">
+          <span className="w-12 h-12 rounded-full bg-tint-yellow text-brand-yellow-ink flex items-center justify-center shrink-0">
+            <Star className="w-6 h-6 fill-current" />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-brand-muted-strong">
+              Total Poin
+            </p>
+            <p className="text-2xl font-bold text-brand-text tabular-nums">
+              {snapshot.totalScore} poin
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl px-5 py-4 border-2 border-brand-border shadow-[0_6px_0_rgba(51,51,68,0.12)] flex items-center gap-3.5">
+          <span className="w-12 h-12 rounded-full bg-tint-green text-brand-green-ink flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-6 h-6" />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-brand-muted-strong">
+              Soal Selesai
+            </p>
+            <p className="text-2xl font-bold text-brand-text tabular-nums">
+              {snapshot.completedQuestions} soal
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-2xl px-5 py-4 border-2 border-brand-border shadow-[0_6px_0_rgba(51,51,68,0.12)] flex items-center gap-3.5">
+          <span className="w-12 h-12 rounded-full bg-tint-blue text-brand-blue-ink flex items-center justify-center shrink-0">
+            <Target className="w-6 h-6" />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-brand-muted-strong">
+              Level Aktif
+            </p>
+            <p className="text-2xl font-bold text-brand-text tabular-nums">
+              {snapshot.publishedLevelsCount > 0
+                ? `Level ${snapshot.activeLevelNumber}`
+                : "Belum ada"}
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
 
-export default function StudentDashboardPlaceholderPage() {
+function DashboardSkeleton() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#9B17AC] flex items-center justify-center text-white font-semibold">
-          Memuat...
-        </div>
-      }
-    >
+    <div className="space-y-6 pb-8 animate-pulse">
+      <div className="h-24 rounded-3xl bg-white/15" />
+      <div className="h-28 rounded-[24px] bg-white/20" />
+      <div className="h-80 rounded-[32px] bg-white/20" />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="h-20 rounded-2xl bg-white/20" />
+        <div className="h-20 rounded-2xl bg-white/20" />
+        <div className="h-20 rounded-2xl bg-white/20" />
+      </div>
+    </div>
+  );
+}
+
+export default function StudentDashboardPage() {
+  return (
+    <Suspense fallback={<DashboardSkeleton />}>
       <StudentDashboardContent />
     </Suspense>
   );
