@@ -166,7 +166,7 @@ export function TeacherAuthForm({ mode }: TeacherAuthFormProps) {
                   id="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="ratna.guru@sdn01.sch.id"
+                  placeholder=".guru@sdn01.sch.id"
                   className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-[#333344] placeholder:text-[#777788]/60 focus:border-[#A51BB4] focus:outline-none focus:ring-2 focus:ring-[#A51BB4]/20"
                   {...loginForm.register("email")}
                 />
