@@ -381,3 +381,79 @@ export function MoonSticker({ className, ...props }: StickerProps) {
     </svg>
   );
 }
+
+export function BunnySticker({ className, ...props }: StickerProps) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      {/* Feet */}
+      <ellipse cx="38" cy="85" rx="10" ry="5.5" fill="#1E1E2C" />
+      <ellipse cx="62" cy="85" rx="10" ry="5.5" fill="#1E1E2C" />
+      {/* Ears */}
+      <rect x="28" y="10" width="16" height="36" rx="8" fill="#FFF7EE" />
+      <rect x="32" y="16" width="8" height="22" rx="4" fill="#FF94B2" />
+      <rect x="56" y="10" width="16" height="36" rx="8" fill="#FFF7EE" />
+      <rect x="60" y="16" width="8" height="22" rx="4" fill="#FF94B2" />
+      {/* Body */}
+      <rect x="22" y="34" width="56" height="48" rx="24" fill="#FFF7EE" />
+      {/* Face */}
+      <ellipse cx="43" cy="55" rx="2.8" ry="4.2" fill="#438FE8" />
+      <ellipse cx="57" cy="55" rx="2.8" ry="4.2" fill="#438FE8" />
+      <ellipse cx="50" cy="61" rx="3.5" ry="2.5" fill="#FF85B3" />
+      <circle cx="34" cy="62" r="4" fill="#FF94B2" opacity="0.6" />
+      <circle cx="66" cy="62" r="4" fill="#FF94B2" opacity="0.6" />
+    </svg>
+  );
+}
+
+export function GiftSticker({ className, ...props }: StickerProps) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      {/* Feet */}
+      <ellipse cx="38" cy="86" rx="9" ry="5" fill="#1E1E2C" />
+      <ellipse cx="62" cy="86" rx="9" ry="5" fill="#1E1E2C" />
+      {/* Bow */}
+      <ellipse
+        cx="40"
+        cy="22"
+        rx="12"
+        ry="8"
+        transform="rotate(-20 40 22)"
+        fill="#438FE8"
+      />
+      <ellipse
+        cx="60"
+        cy="22"
+        rx="12"
+        ry="8"
+        transform="rotate(20 60 22)"
+        fill="#438FE8"
+      />
+      {/* Box */}
+      <rect x="20" y="32" width="60" height="50" rx="8" fill="#FF79B0" />
+      <rect x="16" y="26" width="68" height="14" rx="5" fill="#FF94C2" />
+      {/* Ribbon */}
+      <rect x="44" y="26" width="12" height="56" fill="#438FE8" />
+      {/* Face */}
+      <ellipse cx="43" cy="55" rx="2.8" ry="4" fill="#1E1E2C" />
+      <ellipse cx="57" cy="55" rx="2.8" ry="4" fill="#1E1E2C" />
+      <path
+        d="M46 63 Q50 67 54 63"
+        stroke="#C93636"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
