@@ -1,19 +1,19 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import {
-  AlertCircle,
-  ArrowLeft,
-  BookOpen,
-  CheckCircle2,
-  Lightbulb,
-} from "lucide-react";
+import { AlertCircle, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { getAuthenticatedTeacher } from "@/lib/teacher-auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { TeacherSidebarLayout } from "@/components/teacher/teacher-sidebar-layout";
 import { TeacherPageSkeleton } from "@/components/teacher/teacher-skeleton";
 import { LevelReasoningBanner } from "@/components/classroom/level-reasoning-banner";
 import { PublishLevelButton } from "@/components/classroom/publish-level-button";
+import { DefaultQuestionPickerDrawer } from "@/components/questions/default-question-picker-drawer";
+import {
+  SortableLevelQuestionList,
+  type AttachedLevelQuestionItem,
+} from "@/components/questions/sortable-level-question-list";
+import type { PreviewQuestionItem } from "@/components/questions/question-preview-dialog";
 import {
   MAX_QUESTIONS_PER_LEVEL,
   MIN_QUESTIONS_PER_LEVEL,
@@ -64,11 +64,23 @@ async function LevelDetailContent({
           question_id,
           questions (
             id,
+            level_number,
             operation_expression,
             instruction,
+            required_slots,
             is_default,
             hint,
-            question_cards ( id )
+            question_cards (
+              id,
+              code,
+              content,
+              position
+            ),
+            question_answer_sequences (
+              id,
+              signature,
+              position
+            )
           )
         `
         )
@@ -79,6 +91,34 @@ async function LevelDetailContent({
   if (!level) {
     notFound();
   }
+
+  const { data: rawDefaultQuestions } = await supabase
+    .from("questions")
+    .select(
+      `
+      id,
+      level_number,
+      operation_expression,
+      instruction,
+      required_slots,
+      hint,
+      is_default,
+      question_cards (
+        id,
+        code,
+        content,
+        position
+      ),
+      question_answer_sequences (
+        id,
+        signature,
+        position
+      )
+    `
+    )
+    .eq("is_default", true)
+    .eq("level_number", level.level_number)
+    .order("id", { ascending: true });
 
   const lqRows = levelQuestions || [];
   const lqIds = lqRows.map((row) => row.id);
@@ -93,12 +133,68 @@ async function LevelDetailContent({
     attemptCount = count || 0;
   }
 
+  const attachedItems: AttachedLevelQuestionItem[] = lqRows.map((row) => {
+    const q = Array.isArray(row.questions) ? row.questions[0] : row.questions;
+    const rawCards = (
+      Array.isArray(q?.question_cards) ? q.question_cards : []
+    ) as Array<{ id: string; code: string; content: string; position: number }>;
+    const cards = [...rawCards].sort((a, b) => a.position - b.position);
+
+    const rawSequences = (
+      Array.isArray(q?.question_answer_sequences)
+        ? q.question_answer_sequences
+        : []
+    ) as Array<{ id: string; signature: string; position: number }>;
+    const sequences = [...rawSequences].sort((a, b) => a.position - b.position);
+
+    return {
+      levelQuestionId: row.id,
+      position: row.position,
+      question: {
+        id: q?.id || row.question_id,
+        levelNumber: q?.level_number || level.level_number,
+        operationExpression: q?.operation_expression || "—",
+        instruction: q?.instruction || "Tidak ada instruksi.",
+        requiredSlots: q?.required_slots || REQUIRED_SLOTS,
+        hint: q?.hint || null,
+        isDefault: Boolean(q?.is_default),
+        cards,
+        acceptedSequences: sequences.map((s) => s.signature),
+      },
+    };
+  });
+
+  const defaultQuestions: PreviewQuestionItem[] = (
+    rawDefaultQuestions || []
+  ).map((q) => {
+    const cards = (Array.isArray(q.question_cards) ? q.question_cards : []).sort(
+      (a, b) => a.position - b.position
+    );
+    const sequences = (
+      Array.isArray(q.question_answer_sequences)
+        ? q.question_answer_sequences
+        : []
+    ).sort((a, b) => a.position - b.position);
+
+    return {
+      id: q.id,
+      levelNumber: q.level_number,
+      operationExpression: q.operation_expression,
+      instruction: q.instruction,
+      requiredSlots: q.required_slots,
+      hint: q.hint,
+      isDefault: q.is_default,
+      cards,
+      acceptedSequences: sequences.map((s) => s.signature),
+    };
+  });
+
   const maxPosition = (siblingLevels || []).reduce(
     (max, item) => (item.position > max ? item.position : max),
     0
   );
   const isLastLevel = level.position === maxPosition;
-  const questionCount = lqRows.length;
+  const questionCount = attachedItems.length;
   const meetsMin = questionCount >= MIN_QUESTIONS_PER_LEVEL;
   const isFull = questionCount >= MAX_QUESTIONS_PER_LEVEL;
   const progressPercent = Math.min(
@@ -226,92 +322,33 @@ async function LevelDetailContent({
           </div>
         </div>
 
-        {/* Questions List Section */}
+        {/* Questions List Section (F05: Default Picker + Sortable List) */}
         <div className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="font-sans text-lg font-bold text-[#333344]">
                 Daftar Soal di Level {level.level_number}
               </h2>
               <p className="text-xs text-[#777788]">
-                Urutan soal yang akan dikerjakan siswa secara sekuensial dari
-                nomor 1 sampai {Math.max(questionCount, MIN_QUESTIONS_PER_LEVEL)}.
+                Urutan soal yang akan dikerjakan siswa secara berurutan (maksimal{" "}
+                {MAX_QUESTIONS_PER_LEVEL} soal).
               </p>
             </div>
+
+            <DefaultQuestionPickerDrawer
+              levelId={level.id}
+              levelNumber={level.level_number}
+              currentQuestionCount={questionCount}
+              attachedQuestionIds={attachedItems.map((i) => i.question.id)}
+              defaultQuestions={defaultQuestions}
+            />
           </div>
 
-          {lqRows.length === 0 ? (
-            <div className="rounded-xl border-2 border-dashed border-slate-200 bg-[#F7F5FC]/50 p-8 text-center space-y-2.5">
-              <BookOpen className="w-9 h-9 text-[#777788] mx-auto opacity-60" />
-              <h3 className="font-sans text-base font-bold text-[#333344]">
-                Belum ada soal di Level {level.level_number}
-              </h3>
-              <p className="text-xs text-[#777788] max-w-md mx-auto leading-relaxed">
-                Tambahkan minimal {MIN_QUESTIONS_PER_LEVEL} soal (maksimal{" "}
-                {MAX_QUESTIONS_PER_LEVEL} soal) dari Bank Soal bawaan maupun
-                soal mandiri agar level ini dapat dipublikasikan ke siswa.
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-2.5">
-              {lqRows.map((row, idx) => {
-                const q = Array.isArray(row.questions)
-                  ? row.questions[0]
-                  : row.questions;
-                const cardCount = Array.isArray(q?.question_cards)
-                  ? q.question_cards.length
-                  : 0;
-
-                return (
-                  <div
-                    key={row.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F7F5FC]/70 border border-slate-200/70"
-                  >
-                    <div className="flex items-start sm:items-center gap-3 min-w-0">
-                      <span className="w-7 h-7 rounded-lg bg-white border border-slate-200 font-mono text-xs font-bold text-[#6827C7] flex items-center justify-center shrink-0">
-                        {row.position || idx + 1}
-                      </span>
-
-                      <div className="min-w-0 space-y-0.5">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-mono font-bold text-sm text-[#6827C7]">
-                            {q?.operation_expression || "—"}
-                          </span>
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                              q?.is_default
-                                ? "bg-[#DCEBFC] text-[#2264B5]"
-                                : "bg-[#E9DEFA] text-[#6827C7]"
-                            }`}
-                          >
-                            {q?.is_default ? "Soal Bawaan" : "Soal Mandiri"}
-                          </span>
-                        </div>
-                        <p className="text-xs text-[#333344] line-clamp-2">
-                          {q?.instruction || "Tidak ada instruksi."}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                      <span className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-[#333344]">
-                        {cardCount} Opsi Kartu
-                      </span>
-                      {q?.hint && (
-                        <span
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF3CC] text-[#9A7000] text-[11px] font-semibold"
-                          title={q.hint}
-                        >
-                          <Lightbulb className="w-3 h-3" />
-                          <span>Hint</span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          <SortableLevelQuestionList
+            levelId={level.id}
+            levelNumber={level.level_number}
+            initialItems={attachedItems}
+          />
         </div>
       </div>
     </TeacherSidebarLayout>

@@ -53,3 +53,20 @@ export const questionSchema = z.object({
 });
 
 export type QuestionFormValues = z.infer<typeof questionSchema>;
+
+const pgUuidSchema = (message: string) =>
+  z
+    .string()
+    .regex(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
+      message
+    );
+
+/**
+ * Attach Question(s) to a Level (F05)
+ */
+export const attachQuestionSchema = z.object({
+  question_id: pgUuidSchema("ID soal tidak valid."),
+});
+
+export type AttachQuestionInput = z.infer<typeof attachQuestionSchema>;
