@@ -25,7 +25,7 @@ import type {
   StudentGameplayCard,
   StudentPlayQuestionData,
 } from "@/lib/student-gameplay";
-import { CloudSticker, FlowerSticker } from "@/components/common/kawaii-stickers";
+import { MultiplySticker, PlusSticker } from "@/components/common/kawaii-stickers";
 import { AnswerSlotZone } from "@/components/gameplay/answer-slot-zone";
 import { SentenceCardTray } from "@/components/gameplay/sentence-card-tray";
 import { HintPopupModal } from "@/components/gameplay/hint-popup-modal";
@@ -339,13 +339,13 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
           className="hidden xl:block absolute -left-16 top-6 pointer-events-none"
           aria-hidden="true"
         >
-          <CloudSticker className="w-[54px] h-[54px]" />
+          <PlusSticker className="w-[54px] h-[54px]" />
         </div>
         <div
           className="hidden xl:block absolute -right-16 bottom-6 pointer-events-none"
           aria-hidden="true"
         >
-          <FlowerSticker className="w-[50px] h-[50px]" />
+          <MultiplySticker className="w-[50px] h-[50px]" />
         </div>
 
         {/* Main White Play Board */}

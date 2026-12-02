@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { Layers, Lock } from "lucide-react";
 import { getStudentSession } from "@/lib/student-session";
 import { getPlayableLevelQuestionForStudent } from "@/lib/student-gameplay";
-import { MoonSticker } from "@/components/common/kawaii-stickers";
+import { BookSticker } from "@/components/common/kawaii-stickers";
 import { StudentBackButton } from "@/components/student/student-back-button";
 import { GameplayBoard } from "@/components/gameplay/gameplay-board";
 
@@ -38,7 +38,7 @@ async function StudentPlayContent({
 
       {result.status === "not_found" ? (
         <div className="bg-white rounded-[28px] p-10 text-center border-2 border-brand-border shadow-[0_6px_0_rgba(51,51,68,0.12)] flex flex-col items-center">
-          <MoonSticker className="w-[76px] h-[76px] mb-3" />
+          <BookSticker className="w-[76px] h-[76px] mb-3" />
           <h1 className="text-2xl font-bold text-brand-text">
             Soal tidak ditemukan
           </h1>

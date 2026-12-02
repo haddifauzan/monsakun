@@ -28,12 +28,12 @@ export function StudentShellLayout({
   const showHomeButton = pathname !== "/student/dashboard";
 
   return (
-    <div className="min-h-screen student-shell-bg relative overflow-x-hidden font-sans text-brand-text">
+    <div className="min-h-screen student-shell-bg relative overflow-x-clip font-sans text-brand-text">
       {/* Geometric math background texture */}
       <MathBgTexture opacityClassName="opacity-[0.08]" />
 
       {/* Sticky Header (64px mobile / 72px desktop) */}
-      <header className="sticky top-0 z-30 h-16 sm:h-[72px] bg-white/10 backdrop-blur-sm border-b border-white/20">
+      <header className="sticky top-0 z-30 h-16 sm:h-[72px] bg-[#9B17AC]/85 backdrop-blur-md border-b border-white/20">
         <div className="max-w-[1120px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
           <Link
             href="/student/dashboard"

@@ -4,10 +4,10 @@ import Link from "next/link";
 import { createPortal } from "react-dom";
 import { ArrowRight, Check, FileText, Layers, Lightbulb } from "lucide-react";
 import {
-  BalloonSticker,
-  BunnySticker,
-  GiftSticker,
+  ClipboardSticker,
+  FlagSticker,
   StarSticker,
+  TrophySticker,
 } from "@/components/common/kawaii-stickers";
 
 interface IncorrectFeedbackBannerProps {
@@ -29,7 +29,7 @@ export function IncorrectFeedbackBanner({
     >
       <div className="flex items-center gap-3.5">
         <div className="shrink-0 p-1 bg-white rounded-2xl shadow-sm border border-[#F45B5B]/30 flex items-center justify-center">
-          <BunnySticker className="w-12 h-12" />
+          <ClipboardSticker className="w-12 h-12" />
         </div>
         <div>
           <div className="text-lg sm:text-xl font-bold text-[#C62F2F] flex items-center gap-2">
@@ -98,7 +98,7 @@ export function FeedbackOverlay({
       <div className="w-full max-w-[500px] bg-white rounded-[28px] p-6 sm:p-8 text-center shadow-[0_6px_0_rgba(51,51,68,0.12)] border-2 border-brand-green animate-pop-in">
         <div className="w-24 h-24 rounded-full bg-tint-green mx-auto mb-4 flex items-center justify-center animate-bounce-once">
           {nextLevelUnlocked || levelCompleted ? (
-            <GiftSticker className="w-[68px] h-[68px]" />
+            <TrophySticker className="w-[68px] h-[68px]" />
           ) : (
             <StarSticker className="w-[68px] h-[68px]" />
           )}
@@ -128,7 +128,7 @@ export function FeedbackOverlay({
 
         {nextLevelUnlocked ? (
           <div className="mb-5 p-4 rounded-2xl bg-tint-primary border-2 border-brand-primary flex items-center justify-center gap-3">
-            <BalloonSticker className="w-10 h-10 shrink-0" />
+            <FlagSticker className="w-10 h-10 shrink-0" />
             <p className="text-lg font-bold text-brand-primary-ink">
               Level berikutnya sudah terbuka!
             </p>

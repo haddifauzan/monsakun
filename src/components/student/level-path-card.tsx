@@ -6,7 +6,7 @@ import type {
   StudentLevelPathItem,
   StudentLevelQuestionItem,
 } from "@/lib/student-progress";
-import { MoonSticker, StarSticker } from "@/components/common/kawaii-stickers";
+import { BookSticker, StarSticker } from "@/components/common/kawaii-stickers";
 import { QuestionNumberGrid } from "@/components/student/question-number-grid";
 
 interface LevelPathCardProps {
@@ -217,7 +217,7 @@ export function StudentLevelPathList({ levels }: StudentLevelPathListProps) {
   if (levels.length === 0) {
     return (
       <div className="bg-white rounded-[28px] p-10 text-center border-2 border-brand-border shadow-[0_6px_0_rgba(51,51,68,0.12)] flex flex-col items-center">
-        <MoonSticker className="w-[76px] h-[76px] mb-3" />
+        <BookSticker className="w-[76px] h-[76px] mb-3" />
         <h2 className="text-2xl font-bold text-brand-text">
           Guru belum membuka level
         </h2>

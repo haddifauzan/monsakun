@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getStudentSession } from "@/lib/student-session";
 import { getStudentProgressSnapshot } from "@/lib/student-progress";
-import { RainbowSticker } from "@/components/common/kawaii-stickers";
+import { FlagSticker } from "@/components/common/kawaii-stickers";
 import { StudentBackButton } from "@/components/student/student-back-button";
 import { StudentLevelPathList } from "@/components/student/level-path-card";
 
@@ -38,7 +38,7 @@ async function StudentLevelsContent() {
           </p>
         </div>
         <div className="hidden sm:block" aria-hidden="true">
-          <RainbowSticker className="w-16 h-16" />
+          <FlagSticker className="w-16 h-16" />
         </div>
       </div>
 

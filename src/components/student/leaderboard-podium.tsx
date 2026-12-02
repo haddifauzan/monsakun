@@ -1,6 +1,6 @@
 import { Star, Trophy } from "lucide-react";
 import type { ClassroomLeaderboardEntry } from "@/lib/progress-leaderboard";
-import { DuckSticker } from "@/components/common/kawaii-stickers";
+import { TrophySticker } from "@/components/common/kawaii-stickers";
 
 interface LeaderboardPodiumProps {
   entries: ClassroomLeaderboardEntry[];
@@ -14,7 +14,7 @@ export function LeaderboardPodium({
   if (entries.length === 0) {
     return (
       <section className="bg-white rounded-[32px] p-10 text-center border-2 border-brand-border shadow-[0_6px_0_rgba(51,51,68,0.12)] flex flex-col items-center">
-        <DuckSticker className="w-20 h-20 mb-3" />
+        <TrophySticker className="w-20 h-20 mb-3" />
         <h2 className="text-2xl font-bold text-brand-text">
           Belum ada skor di kelas ini
         </h2>

@@ -6,10 +6,10 @@ import { ArrowRight, Check, Home, Layers, RotateCcw } from "lucide-react";
 import { getStudentSession } from "@/lib/student-session";
 import { getStudentAttemptResult } from "@/lib/student-gameplay";
 import {
-  BunnySticker,
-  GiftSticker,
-  MoonSticker,
+  BookSticker,
+  ClipboardSticker,
   StarSticker,
+  TrophySticker,
 } from "@/components/common/kawaii-stickers";
 import { StudentBackButton } from "@/components/student/student-back-button";
 
@@ -41,7 +41,7 @@ async function StudentResultContent({
       <div>
         <StudentBackButton href="/student/levels" label="Kembali ke Level" />
         <div className="bg-white rounded-[28px] p-10 text-center border-2 border-brand-border shadow-[0_6px_0_rgba(51,51,68,0.12)] flex flex-col items-center">
-          <MoonSticker className="w-[76px] h-[76px] mb-3" />
+          <BookSticker className="w-[76px] h-[76px] mb-3" />
           <h1 className="text-2xl font-bold text-brand-text">
             Hasil pengerjaan tidak ditemukan
           </h1>
@@ -86,12 +86,12 @@ async function StudentResultContent({
           >
             {result.isCorrect ? (
               result.levelCompleted ? (
-                <GiftSticker className="w-[68px] h-[68px]" />
+                <TrophySticker className="w-[68px] h-[68px]" />
               ) : (
                 <StarSticker className="w-[68px] h-[68px]" />
               )
             ) : (
-              <BunnySticker className="w-[68px] h-[68px]" />
+              <ClipboardSticker className="w-[68px] h-[68px]" />
             )}
           </div>
 

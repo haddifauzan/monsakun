@@ -1,10 +1,10 @@
 import Link from "next/link";
 import {
-  ButterflySticker,
-  DuckSticker,
-  MoonSticker,
-  PencilSticker,
-  StarSticker,
+  BookSticker,
+  CalculatorSticker,
+  ChartSticker,
+  FlagSticker,
+  TrophySticker,
 } from "@/components/common/kawaii-stickers";
 
 interface StudentMenuGridProps {
@@ -28,16 +28,16 @@ export function StudentMenuGrid({
         ? "Susun soal cerita sekarang"
         : "Guru belum membuka level",
       cta: hasPublishedLevels ? "MAIN" : "BELUM DIBUKA",
-      discBg: hasPublishedLevels ? "bg-brand-yellow" : "bg-brand-disabled",
+      discBg: hasPublishedLevels ? "bg-[#FFF3CC]" : "bg-brand-disabled",
       btnClass: hasPublishedLevels
         ? "bg-brand-yellow text-brand-text shadow-[0_4px_0_rgba(51,51,68,0.20)]"
         : "bg-brand-disabled text-brand-muted-strong",
       href: playHref,
       disabled: !hasPublishedLevels,
       sticker: hasPublishedLevels ? (
-        <ButterflySticker className="w-[74px] h-[74px]" />
+        <CalculatorSticker className="w-[74px] h-[74px]" />
       ) : (
-        <MoonSticker className="w-[74px] h-[74px]" />
+        <BookSticker className="w-[74px] h-[74px]" />
       ),
     },
     {
@@ -45,36 +45,36 @@ export function StudentMenuGrid({
       title: "Level",
       subtitle: "Pilih tingkat belajarmu",
       cta: "LIHAT LEVEL",
-      discBg: "bg-brand-blue",
+      discBg: "bg-[#DCEBFC]",
       btnClass:
         "bg-brand-blue text-white shadow-[0_4px_0_rgba(51,51,68,0.20)]",
       href: "/student/levels",
       disabled: false,
-      sticker: <PencilSticker className="w-[74px] h-[74px]" />,
+      sticker: <FlagSticker className="w-[74px] h-[74px]" />,
     },
     {
       id: "progress",
       title: "Progresku",
       subtitle: "Lihat bintang & riwayatmu",
       cta: "LIHAT",
-      discBg: "bg-brand-green",
+      discBg: "bg-[#D5F4EA]",
       btnClass:
         "bg-brand-green text-brand-text shadow-[0_4px_0_rgba(51,51,68,0.20)]",
       href: "/student/progress",
       disabled: false,
-      sticker: <StarSticker className="w-[74px] h-[74px]" />,
+      sticker: <ChartSticker className="w-[74px] h-[74px]" />,
     },
     {
       id: "leaderboard",
       title: "Papan Skor",
       subtitle: "Lihat peringkat teman sekelas",
       cta: "LIHAT",
-      discBg: "bg-brand-coral",
+      discBg: "bg-[#FDE0E0]",
       btnClass:
         "bg-brand-coral text-white shadow-[0_4px_0_rgba(51,51,68,0.20)]",
       href: "/student/leaderboard",
       disabled: false,
-      sticker: <DuckSticker className="w-[74px] h-[74px]" />,
+      sticker: <TrophySticker className="w-[74px] h-[74px]" />,
     },
   ];
 

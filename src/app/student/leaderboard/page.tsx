@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getStudentSession } from "@/lib/student-session";
 import { getClassroomLeaderboard } from "@/lib/progress-leaderboard";
-import { DuckSticker } from "@/components/common/kawaii-stickers";
+import { TrophySticker } from "@/components/common/kawaii-stickers";
 import { StudentBackButton } from "@/components/student/student-back-button";
 import { LeaderboardPodium } from "@/components/student/leaderboard-podium";
 
@@ -34,7 +34,7 @@ async function StudentLeaderboardContent() {
           </h1>
         </div>
         <div className="hidden sm:block" aria-hidden="true">
-          <DuckSticker className="w-16 h-16" />
+          <TrophySticker className="w-16 h-16" />
         </div>
       </div>
 

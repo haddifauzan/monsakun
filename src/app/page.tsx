@@ -1,14 +1,11 @@
 import Link from "next/link";
 import { Play } from "lucide-react";
 import {
-  BalloonSticker,
-  CloudSticker,
-  FlowerSticker,
   PencilSticker,
-  RainbowSticker,
   StarSticker,
-  SunSticker,
+  TrophySticker,
 } from "@/components/common/kawaii-stickers";
+import { HeroFloatingStickers } from "@/components/common/hero-floating-stickers";
 
 const PATTERN_SVG = encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84" fill="none">
@@ -33,8 +30,8 @@ export default function LandingPage() {
           href="/"
           className="inline-flex items-center gap-2.5 group focus:outline-none"
         >
-          <StarSticker className="w-8 h-8 transition-transform duration-200 group-hover:scale-110" />
-          <span className="font-bold text-2xl tracking-wide text-white">
+          <StarSticker className="w-9 h-9 transition-transform duration-200 group-hover:scale-110" />
+          <span className="font-bold text-2xl sm:text-[26px] tracking-wide text-white">
             MONSAKUN
           </span>
         </Link>
@@ -42,13 +39,13 @@ export default function LandingPage() {
         <nav className="flex items-center gap-3">
           <Link
             href="/login"
-            className="inline-flex items-center justify-center rounded-full bg-[#6827C7]/90 hover:bg-[#591EB0] px-5 py-2 text-sm sm:text-base font-semibold text-white transition-colors"
+            className="inline-flex items-center justify-center rounded-full bg-[#9000FF]/90 hover:bg-[#591EB0] px-5 py-2.5 text-sm sm:text-base font-semibold text-white transition-colors"
           >
             Masuk Guru
           </Link>
           <Link
             href="/join"
-            className="inline-flex items-center justify-center rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-5 py-2 text-sm sm:text-base font-bold text-[#333344] shadow-[0_3px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
+            className="inline-flex items-center justify-center rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-5 py-2.5 text-sm sm:text-base font-bold text-[#333344] shadow-[0_3px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
           >
             Gabung Kelas
           </Link>
@@ -58,30 +55,26 @@ export default function LandingPage() {
       {/* Main Content */}
       <main className="flex-1 flex flex-col items-center justify-center px-6 sm:px-10 pb-8 pt-2">
         {/* Hero Section */}
-        <section className="relative w-full max-w-6xl mx-auto text-center py-4 sm:py-6">
-          {/* Decorative Kawaii Stickers (Hero Edges) */}
-          <CloudSticker className="hidden sm:block absolute left-8 md:left-20 top-8 w-12 h-12 -rotate-6 pointer-events-none" />
-          <SunSticker className="hidden sm:block absolute right-8 md:right-20 top-4 w-14 h-14 rotate-6 pointer-events-none" />
-          <FlowerSticker className="hidden sm:block absolute left-14 md:left-28 bottom-2 w-12 h-12 -rotate-6 pointer-events-none" />
-          <RainbowSticker className="hidden sm:block absolute right-14 md:right-28 bottom-2 w-12 h-12 rotate-6 pointer-events-none" />
+        <section className="relative w-full max-w-7xl mx-auto text-center py-4 sm:py-7">
+          <HeroFloatingStickers />
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.1] tracking-tight text-white max-w-3xl mx-auto">
+          <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-bold leading-[1.08] tracking-tight text-white max-w-4xl mx-auto">
             Susun Kartu, Buat Soal Cerita Matematika!
           </h1>
 
-          {/* Subtitle */}
-          <p className="mt-3.5 text-base sm:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed font-normal">
-            Belajar penalaran matematika jadi seru dengan menyusun kartu kalimat
-            menjadi soal cerita yang tepat. Tanpa password untuk siswa, mudah
-            dikelola oleh guru.
+          {/* Kid-friendly Subtitle */}
+          <p className="mt-4 text-lg sm:text-xl text-white/95 max-w-3xl mx-auto leading-relaxed font-normal">
+            Yuk, berpetualang menyusun kartu cerita matematika yang seru! Pilih
+            kartunya, pecahkan tantangannya, dan kumpulkan poin sebanyak-banyaknya
+            bersama teman sekelasmu!
           </p>
 
           {/* Primary CTA */}
-          <div className="mt-6 flex justify-center">
+          <div className="mt-7 flex justify-center">
             <Link
               href="/join"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-9 py-3 text-lg font-bold text-[#333344] shadow-[0_4px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-10 py-4 text-xl font-bold text-[#333344] shadow-[0_4px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
             >
               <Play className="w-5 h-5 fill-[#333344]" />
               <span>Mulai</span>
@@ -90,51 +83,51 @@ export default function LandingPage() {
         </section>
 
         {/* How It Works White Card Panel */}
-        <section className="w-full max-w-6xl mx-auto mt-4 bg-white text-[#333344] rounded-[28px] p-6 sm:p-8 shadow-xl">
-          <h2 className="text-center text-xl sm:text-2xl font-bold text-[#333344] mb-5">
+        <section className="w-full max-w-7xl mx-auto mt-5 bg-white text-[#333344] rounded-[32px] p-7 sm:p-10 shadow-xl">
+          <h2 className="text-center text-2xl sm:text-3xl font-bold text-[#333344] mb-7">
             Cara Bermain MONSAKUN
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {/* Step 1 */}
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 text-center flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-[#FFC928] flex items-center justify-center mb-3.5">
-                <PencilSticker className="w-9 h-9" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Step 1: Contrasting sky-blue disc for yellow/pink PencilSticker */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center flex flex-col items-center">
+              <div className="w-20 h-20 rounded-full bg-[#DCEBFC] flex items-center justify-center mb-4">
+                <PencilSticker className="w-13 h-13" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-[#333344]">
+              <h3 className="text-lg sm:text-xl font-bold text-[#333344]">
                 1. Masuk Pakai Kode
               </h3>
-              <p className="mt-1.5 text-sm text-[#777788] leading-relaxed">
-                Siswa cukup masukkan 6 huruf kode kelas dari guru dan tulis nama
-                panggilan.
+              <p className="mt-2 text-sm sm:text-base text-[#777788] leading-relaxed">
+                Masukkan 6 huruf kode kelas dari gurumu, tulis namamu, dan
+                langsung siap bermain!
               </p>
             </div>
 
-            {/* Step 2 */}
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 text-center flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-[#438FE8] flex items-center justify-center mb-3.5">
-                <StarSticker className="w-9 h-9" />
+            {/* Step 2: Contrasting soft-lavender disc for bright yellow StarSticker */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center flex flex-col items-center">
+              <div className="w-20 h-20 rounded-full bg-[#E9DEFA] flex items-center justify-center mb-4">
+                <StarSticker className="w-13 h-13" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-[#333344]">
+              <h3 className="text-lg sm:text-xl font-bold text-[#333344]">
                 2. Susun Kartu Cerita
               </h3>
-              <p className="mt-1.5 text-sm text-[#777788] leading-relaxed">
-                Seret atau ketuk kartu kalimat ke kotak jawaban agar cocok dengan
-                rumus matematika.
+              <p className="mt-2 text-sm sm:text-base text-[#777788] leading-relaxed">
+                Geser atau ketuk kartu kalimat ke dalam kotak jawaban agar cocok
+                dengan rumus matematikanya.
               </p>
             </div>
 
-            {/* Step 3 */}
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 text-center flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-[#19B98C] flex items-center justify-center mb-3.5">
-                <BalloonSticker className="w-9 h-9" />
+            {/* Step 3: Contrasting soft-mint disc for gold TrophySticker */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center flex flex-col items-center">
+              <div className="w-20 h-20 rounded-full bg-[#D5F4EA] flex items-center justify-center mb-4">
+                <TrophySticker className="w-13 h-13" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-[#333344]">
+              <h3 className="text-lg sm:text-xl font-bold text-[#333344]">
                 3. Buka Level &amp; Poin
               </h3>
-              <p className="mt-1.5 text-sm text-[#777788] leading-relaxed">
-                Kumpulkan poin, buka level berikutnya secara berurutan, dan cek
-                papan skor kelasmu!
+              <p className="mt-2 text-sm sm:text-base text-[#777788] leading-relaxed">
+                Raih poin tertinggi, buka level baru secara berurutan, dan jadilah
+                juara di papan skor kelasmu!
               </p>
             </div>
           </div>

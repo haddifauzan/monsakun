@@ -6,8 +6,8 @@ import { Check, CheckCircle2, CircleDot, Layers, Lock, Star } from "lucide-react
 import { getStudentSession } from "@/lib/student-session";
 import { getStudentProgressDetail } from "@/lib/progress-leaderboard";
 import {
-  ButterflySticker,
-  MoonSticker,
+  BookSticker,
+  ChartSticker,
 } from "@/components/common/kawaii-stickers";
 import { StudentBackButton } from "@/components/student/student-back-button";
 import { AttemptHistoryList } from "@/components/student/attempt-history-list";
@@ -44,7 +44,7 @@ async function StudentProgressContent() {
           </p>
         </div>
         <div className="hidden sm:block" aria-hidden="true">
-          <ButterflySticker className="w-16 h-16" />
+          <ChartSticker className="w-16 h-16" />
         </div>
       </div>
 
@@ -102,7 +102,7 @@ async function StudentProgressContent() {
 
         {progress.levels.length === 0 ? (
           <div className="py-8 text-center flex flex-col items-center">
-            <MoonSticker className="w-16 h-16 mb-2" />
+            <BookSticker className="w-16 h-16 mb-2" />
             <p className="text-lg text-brand-muted-strong">
               Guru belum mempublikasikan level di kelas ini.
             </p>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Check, ChevronDown, RotateCcw } from "lucide-react";
 import type { StudentAttemptHistoryItem } from "@/lib/progress-leaderboard";
-import { BunnySticker } from "@/components/common/kawaii-stickers";
+import { ClipboardSticker } from "@/components/common/kawaii-stickers";
 
 interface AttemptHistoryListProps {
   history: StudentAttemptHistoryItem[];
@@ -34,7 +34,7 @@ export function AttemptHistoryList({ history }: AttemptHistoryListProps) {
 
       {history.length === 0 ? (
         <div className="py-8 text-center flex flex-col items-center">
-          <BunnySticker className="w-16 h-16 mb-2" />
+          <ClipboardSticker className="w-16 h-16 mb-2" />
           <p className="text-lg text-brand-muted-strong">
             Belum ada riwayat pengerjaan.
           </p>

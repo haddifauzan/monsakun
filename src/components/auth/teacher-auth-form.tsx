@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Loader2, LogIn, UserPlus } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Loader2, LogIn, UserPlus } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import {
   teacherLoginSchema,
@@ -26,6 +26,8 @@ export function TeacherAuthForm({ mode }: TeacherAuthFormProps) {
   const router = useRouter();
   const isRegister = mode === "register";
   const [authError, setAuthError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const loginForm = useForm<TeacherLoginFormValues>({
     resolver: zodResolver(teacherLoginSchema),
@@ -166,7 +168,7 @@ export function TeacherAuthForm({ mode }: TeacherAuthFormProps) {
                   id="email"
                   type="email"
                   autoComplete="email"
-                  placeholder=".guru@sdn01.sch.id"
+                  placeholder="youremail@gmail.com"
                   className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-[#333344] placeholder:text-[#777788]/60 focus:border-[#A51BB4] focus:outline-none focus:ring-2 focus:ring-[#A51BB4]/20"
                   {...loginForm.register("email")}
                 />
@@ -184,14 +186,30 @@ export function TeacherAuthForm({ mode }: TeacherAuthFormProps) {
                 >
                   Kata Sandi
                 </label>
-                <input
-                  id="password"
-                  type="password"
-                  autoComplete="current-password"
-                  placeholder="••••••••"
-                  className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-[#333344] placeholder:text-[#777788]/60 focus:border-[#A51BB4] focus:outline-none focus:ring-2 focus:ring-[#A51BB4]/20"
-                  {...loginForm.register("password")}
-                />
+                <div className="relative">
+                  <input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    placeholder="••••••••"
+                    className="w-full h-11 rounded-xl border border-slate-200 bg-white pl-3.5 pr-11 text-sm text-[#333344] placeholder:text-[#777788]/60 focus:border-[#A51BB4] focus:outline-none focus:ring-2 focus:ring-[#A51BB4]/20"
+                    {...loginForm.register("password")}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={
+                      showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"
+                    }
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#777788] hover:text-[#333344] hover:bg-slate-100 transition-colors cursor-pointer"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
                 {loginForm.formState.errors.password && (
                   <p className="mt-1 text-xs text-[#F45B5B]">
                     {loginForm.formState.errors.password.message}
@@ -272,14 +290,30 @@ export function TeacherAuthForm({ mode }: TeacherAuthFormProps) {
                 >
                   Kata Sandi
                 </label>
-                <input
-                  id="register-password"
-                  type="password"
-                  autoComplete="new-password"
-                  placeholder="Minimal 6 karakter"
-                  className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-[#333344] placeholder:text-[#777788]/60 focus:border-[#A51BB4] focus:outline-none focus:ring-2 focus:ring-[#A51BB4]/20"
-                  {...registerForm.register("password")}
-                />
+                <div className="relative">
+                  <input
+                    id="register-password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    placeholder="Minimal 6 karakter"
+                    className="w-full h-11 rounded-xl border border-slate-200 bg-white pl-3.5 pr-11 text-sm text-[#333344] placeholder:text-[#777788]/60 focus:border-[#A51BB4] focus:outline-none focus:ring-2 focus:ring-[#A51BB4]/20"
+                    {...registerForm.register("password")}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={
+                      showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"
+                    }
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#777788] hover:text-[#333344] hover:bg-slate-100 transition-colors cursor-pointer"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
                 {registerForm.formState.errors.password && (
                   <p className="mt-1 text-xs text-[#F45B5B]">
                     {registerForm.formState.errors.password.message}
@@ -294,14 +328,32 @@ export function TeacherAuthForm({ mode }: TeacherAuthFormProps) {
                 >
                   Konfirmasi Kata Sandi
                 </label>
-                <input
-                  id="confirmPassword"
-                  type="password"
-                  autoComplete="new-password"
-                  placeholder="Ulangi kata sandi"
-                  className="w-full h-11 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-[#333344] placeholder:text-[#777788]/60 focus:border-[#A51BB4] focus:outline-none focus:ring-2 focus:ring-[#A51BB4]/20"
-                  {...registerForm.register("confirmPassword")}
-                />
+                <div className="relative">
+                  <input
+                    id="confirmPassword"
+                    type={showConfirmPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    placeholder="Ulangi kata sandi"
+                    className="w-full h-11 rounded-xl border border-slate-200 bg-white pl-3.5 pr-11 text-sm text-[#333344] placeholder:text-[#777788]/60 focus:border-[#A51BB4] focus:outline-none focus:ring-2 focus:ring-[#A51BB4]/20"
+                    {...registerForm.register("confirmPassword")}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword((prev) => !prev)}
+                    aria-label={
+                      showConfirmPassword
+                        ? "Sembunyikan konfirmasi kata sandi"
+                        : "Lihat konfirmasi kata sandi"
+                    }
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#777788] hover:text-[#333344] hover:bg-slate-100 transition-colors cursor-pointer"
+                  >
+                    {showConfirmPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
                 {registerForm.formState.errors.confirmPassword && (
                   <p className="mt-1 text-xs text-[#F45B5B]">
                     {registerForm.formState.errors.confirmPassword.message}

@@ -5,8 +5,8 @@ import { CheckCircle2, Star, Target } from "lucide-react";
 import { getStudentSession } from "@/lib/student-session";
 import { getStudentProgressSnapshot } from "@/lib/student-progress";
 import {
-  CloudSticker,
-  FlowerSticker,
+  MultiplySticker,
+  PlusSticker,
   StarSticker,
 } from "@/components/common/kawaii-stickers";
 import { ContinuePlayingStrip } from "@/components/student/continue-playing-strip";
@@ -34,9 +34,6 @@ async function StudentDashboardContent() {
       {/* Welcome Row on Purple Canvas (design.md D.2) */}
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-violet text-white text-sm font-semibold mb-2">
-            <span>{session.classroomName}</span>
-          </div>
           <h1 className="text-3xl sm:text-[42px] font-bold text-white leading-tight">
             Halo, {session.name}!
           </h1>
@@ -47,9 +44,9 @@ async function StudentDashboardContent() {
 
         {/* Decorative welcome stickers (max 3, hidden on small phones) */}
         <div className="hidden sm:flex items-center gap-3" aria-hidden="true">
-          <CloudSticker className="w-[58px] h-[58px]" />
+          <PlusSticker className="w-[58px] h-[58px]" />
           <StarSticker className="w-[62px] h-[62px]" />
-          <FlowerSticker className="w-[54px] h-[54px]" />
+          <MultiplySticker className="w-[54px] h-[54px]" />
         </div>
       </section>
 

@@ -11,10 +11,10 @@ import {
   Loader2,
 } from "lucide-react";
 import {
-  CloudSticker,
-  FlowerSticker,
-  RainbowSticker,
+  MultiplySticker,
+  PlusSticker,
   StarSticker,
+  TargetSticker,
 } from "@/components/common/kawaii-stickers";
 import { LeaveClassroomDialog } from "@/components/student/leave-classroom-dialog";
 
@@ -158,10 +158,10 @@ export function StudentJoinStepper({ activeSession }: StudentJoinStepperProps) {
       <main className="flex-1 flex items-center justify-center px-5 pb-12 pt-4">
         <div className="relative w-full max-w-md">
           {/* Decorative Kawaii Stickers around card corners */}
-          <CloudSticker className="hidden sm:block absolute -left-8 -top-7 w-12 h-12 -rotate-6 pointer-events-none z-10" />
+          <PlusSticker className="hidden sm:block absolute -left-8 -top-7 w-12 h-12 -rotate-6 pointer-events-none z-10" />
           <StarSticker className="hidden sm:block absolute -right-7 -top-8 w-12 h-12 rotate-6 pointer-events-none z-10" />
-          <FlowerSticker className="hidden sm:block absolute -left-6 -bottom-7 w-11 h-11 -rotate-6 pointer-events-none z-10" />
-          <RainbowSticker className="hidden sm:block absolute -right-7 -bottom-6 w-12 h-12 rotate-6 pointer-events-none z-10" />
+          <MultiplySticker className="hidden sm:block absolute -left-6 -bottom-7 w-11 h-11 -rotate-6 pointer-events-none z-10" />
+          <TargetSticker className="hidden sm:block absolute -right-7 -bottom-6 w-12 h-12 rotate-6 pointer-events-none z-10" />
 
           <div className="w-full rounded-[28px] bg-white p-7 sm:p-8 text-[#333344] shadow-xl">
             {activeSession ? (
