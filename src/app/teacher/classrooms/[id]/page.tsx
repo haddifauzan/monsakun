@@ -126,13 +126,12 @@ async function ClassroomDetailContent({
           </div>
 
           {levels.length === 0 ? (
-            <p className="text-sm text-[#777788] py-4">
-              Belum ada level di kelas ini. Pengelolaan level &amp; soal (Level
-              1–5) akan tersedia setelah fitur{" "}
-              <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">
-                F04 — Level Management
-              </code>{" "}
-              digabungkan.
+            <p className="text-sm text-[#777788] text-center py-6">
+              Belum ada level di kelas ini. Klik{" "}
+              <strong className="font-semibold text-[#333344]">
+                Kelola Level &amp; Soal
+              </strong>{" "}
+              untuk menambahkan level (Level 1–5).
             </p>
           ) : (
             <div className="divide-y divide-slate-100">
