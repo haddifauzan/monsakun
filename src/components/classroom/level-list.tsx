@@ -50,12 +50,12 @@ export function LevelList({
   return (
     <div className="space-y-4">
       {/* Info Banner & Add Level CTA */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-[#F3D9F6]/45 border border-[#A51BB4]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E4DFF0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-0.5">
-          <p className="font-sans font-bold text-sm sm:text-base text-[#7A1286]">
+          <p className="font-sans font-bold text-sm sm:text-base text-[#333344]">
             Kelola Level Penalaran Matematika (Level 1 – Level 5)
           </p>
-          <p className="text-xs text-[#777788] leading-relaxed">
+          <p className="text-xs text-[#6B6B7D] leading-relaxed">
             Tambahkan level secara berurutan ke kelas ini. Setiap soal wajib{" "}
             <strong className="text-[#333344]">{REQUIRED_SLOTS} slot kartu</strong>{" "}
             (5–7 opsi kartu) dengan kapasitas{" "}
@@ -76,7 +76,7 @@ export function LevelList({
       </div>
 
       {actionError && (
-        <div className="rounded-xl border border-[#F45B5B]/40 bg-[#FDE0E0]/60 px-4 py-3 text-xs font-medium text-[#C93636] flex items-center justify-between gap-2">
+        <div className="rounded-xl border border-[#F45B5B] bg-[#FDE0E0] px-4 py-3 text-xs font-medium text-[#C93636] flex items-center justify-between gap-2">
           <span>{actionError}</span>
           <button
             type="button"
@@ -99,16 +99,6 @@ export function LevelList({
             Tambahkan level terlebih dahulu secara berurutan mulai dari Level 1
             sampai Level 5 sesuai tipe penalaran matematika MONSAKUN.
           </p>
-          <div className="pt-1">
-            <AddNextLevelModal
-              classroomId={classroomId}
-              classroomName={classroomName}
-              templates={templates}
-              existingLevelNumbers={existingLevelNumbers}
-              triggerLabel="Tambah Level Pertama"
-              triggerClassName="h-10 px-5 rounded-xl bg-[#A51BB4] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#8c159a] transition-colors cursor-pointer"
-            />
-          </div>
         </div>
       ) : (
         <div className="space-y-3">
