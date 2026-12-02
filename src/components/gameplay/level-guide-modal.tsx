@@ -24,29 +24,29 @@ interface LevelGuideConfig {
 
 const LEVEL_GUIDES: Record<number, LevelGuideConfig> = {
   1: {
-    subtitle: "Cerita Searah dengan Rumus",
+    subtitle: "Soal Cerita Searah Rumus",
     formulaExample: "4 + 3 = ?",
     instructionExample:
-      "Susun 3 kartu menjadi soal cerita yang sesuai dengan rumus 4 + 3 = ?.",
+      "Susun 3 kartu menjadi soal cerita penjumlahan tentang bebek di kolam sesuai rumus di bawah.",
     answerSlots: [
       "Di kolam ada 4 bebek.",
       "Lalu datang 3 bebek lagi.",
-      "Berapa banyak bebek di kolam sekarang?",
+      "Berapa jumlah semua bebek di kolam sekarang?",
     ],
     distractorCards: [
       "Lalu 3 bebek pergi meninggalkan kolam.",
-      "Berapa bebek yang tersisa di kolam?",
+      "Berapa sisa bebek di kolam sekarang?",
     ],
     explanation:
-      "Rumus 4 + 3 = ? bertanda tambah (+), sehingga alur ceritanya langsung bertambah: mulai dari 4 bebek, bertambah 3 bebek lagi, lalu menanyakan jumlah semua bebek sekarang. Kartu yang bercerita tentang pergi/tersisa adalah pengecoh.",
+      "Rumus 4 + 3 = ? bertanda tambah (+), jadi alur ceritanya langsung bertambah: mulai dari 4 bebek, datang 3 bebek lagi, lalu diakhiri pertanyaan jumlah semua bebek sekarang. Kartu yang bercerita tentang pergi atau sisa adalah pengecoh.",
     badgeClass: "bg-brand-yellow text-brand-text",
     sticker: "star",
   },
   2: {
-    subtitle: "Cari Bagian yang Bertambah",
+    subtitle: "Soal Cerita Bagian yang Bertambah",
     formulaExample: "5 + ? = 8",
     instructionExample:
-      "Susun 3 kartu menjadi soal cerita yang sesuai dengan rumus 5 + ? = 8.",
+      "Susun 3 kartu menjadi soal cerita tentang balon Lani yang bertambah sesuai rumus di bawah.",
     answerSlots: [
       "Lani punya 5 balon.",
       "Ayah membelikan beberapa balon lagi sehingga menjadi 8 balon.",
@@ -57,15 +57,15 @@ const LEVEL_GUIDES: Record<number, LevelGuideConfig> = {
       "Berapa jumlah balon Lani sekarang?",
     ],
     explanation:
-      "Tanda ? berada di tengah penjumlahan (5 + ? = 8). Jumlah awal (5) dan jumlah akhir (8) sudah diketahui, jadi ceritanya harus menanyakan berapa balon tambahan yang didapat di tengah.",
+      "Tanda ? berada di tengah penjumlahan (5 + ? = 8). Jumlah awal (5 balon) dan jumlah akhirnya (8 balon) sudah diketahui, jadi kalimat tanyanya harus menanyakan berapa balon yang bertambah.",
     badgeClass: "bg-brand-blue text-white",
     sticker: "plus",
   },
   3: {
-    subtitle: "Cari Bagian yang Berkurang",
+    subtitle: "Soal Cerita Bagian yang Berkurang",
     formulaExample: "9 − ? = 4",
     instructionExample:
-      "Susun 3 kartu menjadi soal cerita yang sesuai dengan rumus 9 − ? = 4.",
+      "Susun 3 kartu menjadi soal cerita tentang donat ibu yang berkurang sesuai rumus di bawah.",
     answerSlots: [
       "Ibu menggoreng 9 donat.",
       "Setelah dimakan beberapa buah, donat tinggal 4.",
@@ -74,17 +74,18 @@ const LEVEL_GUIDES: Record<number, LevelGuideConfig> = {
     distractorCards: [
       "Ibu menggoreng 4 donat lagi.",
       "Berapa sisa donat ibu sekarang?",
+      "Di piring sekarang ada 9 donat baru.",
     ],
     explanation:
-      "Tanda ? berada di tengah pengurangan (9 − ? = 4). Jumlah awal (9) dan sisanya (4) sudah diketahui, sehingga kalimat tanya harus menanyakan jumlah donat yang berkurang/dimakan.",
+      "Tanda ? berada di tengah pengurangan (9 − ? = 4). Jumlah awal (9 donat) dan sisanya (4 donat) sudah diketahui, jadi kalimat tanyanya harus menanyakan berapa donat yang berkurang atau dimakan.",
     badgeClass: "bg-brand-blue text-white",
     sticker: "minus",
   },
   4: {
-    subtitle: "Rumus Kurang, Cerita Tambah!",
+    subtitle: "Rumus Pengurangan, Cerita Bertambah",
     formulaExample: "9 − 5 = ?",
     instructionExample:
-      "Rumus hitungnya 9 − 5 = ?. Susun 3 kartu menjadi cerita penambahan yang dihitung dengan rumus itu!",
+      "Walaupun rumus di bawah adalah pengurangan, susun 3 kartu menjadi soal cerita tentang piring di rak yang bertambah.",
     answerSlots: [
       "Di rak ada 5 piring.",
       "Ibu menaruh beberapa piring lagi sehingga jadi 9 piring.",
@@ -93,28 +94,31 @@ const LEVEL_GUIDES: Record<number, LevelGuideConfig> = {
     distractorCards: [
       "Di rak ada 9 piring, lalu 5 piring diambil.",
       "Berapa sisa piring di rak?",
+      "Kakak memecahkan 5 piring di rak.",
     ],
     explanation:
-      "Hati-hati! Meski rumusnya 9 − 5 = ?, itu adalah cara menghitung selisih dari 5 + ? = 9. Karena itu, ceritanya tetap tentang piring yang BERTAMBAH dari 5 menjadi 9, bukan piring yang diambil.",
+      "Walaupun rumusnya pengurangan (9 − 5 = ?), itu adalah cara menghitung dari 5 + ? = 9. Jadi ceritanya tetap tentang piring yang bertambah dari 5 menjadi 9, lalu menanyakan berapa piring tambahannya.",
     badgeClass: "bg-brand-coral text-white",
     sticker: "lightbulb",
   },
   5: {
-    subtitle: "Rumus Tambah, Cerita Kurang!",
+    subtitle: "Rumus Penjumlahan, Cerita Berkurang",
     formulaExample: "5 + 3 = ?",
     instructionExample:
-      "Rumus hitungnya 5 + 3 = ?. Susun 3 kartu menjadi cerita pengurangan yang dihitung dengan rumus itu!",
+      "Walaupun rumus di bawah adalah penjumlahan, susun 3 kartu menjadi soal cerita tentang stiker Dina yang berkurang.",
     answerSlots: [
       "Dina memberikan 3 stiker kepada adiknya.",
-      "Stiker Dina sekarang tinggal 5 lembar.",
-      "Berapa stiker Dina mula-mula?",
+      "Sisa stiker Dina sekarang tinggal 5 lembar.",
+      "Berapa banyak stiker Dina awalnya?",
     ],
     distractorCards: [
-      "Dina punya 5 stiker lalu membeli 3 stiker lagi.",
-      "Berapa jumlah stiker Dina sekarang?",
+      "Dina membeli 3 stiker baru.",
+      "Berapa sisa stiker Dina sekarang?",
+      "Adik punya 5 stiker.",
+      "Ibu memberi Dina 3 stiker lagi.",
     ],
     explanation:
-      "Meski rumusnya 5 + 3 = ?, itu adalah cara menghitung jumlah awal dari ? − 3 = 5. Jadi ceritanya harus tentang stiker yang BERKURANG 3 hingga tersisa 5, lalu menanyakan jumlah mula-mula.",
+      "Walaupun rumusnya penjumlahan (5 + 3 = ?), itu adalah cara menghitung dari ? − 3 = 5. Jadi ceritanya tetap tentang stiker yang berkurang 3 hingga tersisa 5, lalu menanyakan jumlah stiker Dina awalnya.",
     badgeClass: "bg-brand-primary text-white",
     sticker: "trophy",
   },
