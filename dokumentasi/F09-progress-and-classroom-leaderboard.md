@@ -8,7 +8,7 @@
 
 ## 1. Ringkasan Fitur
 
-Fitur **F09** membangun pemantauan progres belajar dan papan skor (*leaderboard*) berbasis kelas untuk kedua peran: **Siswa** (`/student/progress`, `/student/leaderboard`) dan **Guru** (tab **Progres** dan **Papan Skor** pada Detail Kelas `/teacher/classrooms/[id]/progress` serta `/teacher/classrooms/[id]/leaderboard`). Seluruh data progres dan peringkat dihitung dari basis data aktual (`question_progress`, `level_progress`, `attempts`, dan SQL view `classroom_leaderboard`).
+Fitur **F09** membangun pemantauan progres belajar dan papan skor (*leaderboard*) berbasis kelas untuk kedua peran: **Siswa** (`/student/progress`, `/student/leaderboard`) dan **Guru** (tab **Progres** dan **Papan Skor** pada Detail Kelas `/teacher/classrooms/[id]/progress` serta `/teacher/classrooms/[id]/leaderboard`). Seluruh data progres dan peringkat dihitung dari basis data aktual (`question_progress`, `level_progress`, `attempts`, dan SQL view `classroom_leaderboard`). Selain itu, ditambahkan popup **Panduan Level (Level 1–5)** pada halaman permainan siswa untuk membantu pemahaman alur pengerjaan setiap level.
 
 ### Daftar File yang Dibuat / Diperbarui
 
@@ -27,6 +27,8 @@ Fitur **F09** membangun pemantauan progres belajar dan papan skor (*leaderboard*
 | **UI Component** | `src/components/student/leaderboard-podium.tsx` | Podium Top 3 datar (juara #2, #1, #3), daftar peringkat kelas dengan sorotan baris **Kamu**, & ringkasan posisi tersemat |
 | **UI Component** | `src/components/classroom/student-progress-matrix.tsx` | Tabel matriks progres siswa × level (pencarian nama, urutkan poin/nama) & modal detail progres + riwayat percobaan per siswa |
 | **UI Component** | `src/components/classroom/leaderboard-table.tsx` | Tabel peringkat kelas untuk guru (`Peringkat`, `Nama Siswa`, `Total Poin`, `Soal Selesai`, `Total Percobaan`, `Selesai Terakhir`) |
+| **UI Component** | `src/components/gameplay/level-guide-modal.tsx` | Modal **Panduan Level (1–5)** berisi contoh soal + 3 slot jawaban benar terisi, kartu pengecoh, & penjelasan logika level |
+| **UI Component** | `src/components/gameplay/gameplay-board.tsx` | Integrasi popup `LevelGuideModal` (muncul otomatis 1× per level via `localStorage` & tombol **Panduan Level** di status bar atas) |
 
 ---
 
@@ -46,11 +48,17 @@ Fitur **F09** membangun pemantauan progres belajar dan papan skor (*leaderboard*
 2. **Tab Progres:** Menampilkan matriks **Siswa × Level Published** dengan progress bar ringkas `done/total`, kolom pencarian nama, pengurutan (*Poin Tertinggi* / *Nama A–Z*), dan tombol **Riwayat** untuk membuka modal detail progres & 25 percobaan terbaru siswa tersebut.
 3. **Tab Papan Skor:** Menampilkan tabel peringkat kelas lengkap beserta catatan aturan *tie-breaker* di bawah tabel.
 
+### D. Popup Panduan Level (Level 1–5)
+1. Saat siswa pertama kali membuka soal di suatu level, `GameplayBoard` memeriksa `localStorage` (`monsakun_level_guide_seen_<levelId>`) dan otomatis membuka `LevelGuideModal`.
+2. Setelah siswa menekan **Siap, Mulai Main!**, **✕**, `Esc`, atau area luar modal, status terbaca disimpan ke `localStorage` sehingga popup tidak muncul berulang saat berpindah antar-soal di level yang sama.
+3. Siswa tetap dapat membuka kembali panduan kapan saja melalui tombol **Panduan Level** di baris status atas halaman permainan.
+
 ---
 
 ## 3. Tampilan / UI
 
 - **Antarmuka Siswa:** Mengikuti `StudentProgress.jsx` dan `StudentLeaderboard.jsx` di dalam `StudentShellLayout` (kanvas ungu, kartu putih `rounded-[24px]`/`rounded-[32px]`, stiker `ButterflySticker`, `DuckSticker`, `BunnySticker`, `MoonSticker`, serta angka `tabular-nums`).
+- **Popup Panduan Level (`LevelGuideModal`):** Header pita ungu datar `#A51BB4` dengan stiker level (`Star`, `Plus`, `Minus`, `Lightbulb`, `Trophy`), badge **PANDUAN LEVEL X** + subjudul tanpa kotak angka duplikat, pratinjau papan main berisi rumus contoh + 3 kotak **JAWABANMU (CONTOH BENAR)** hijau terisi + sisa pengecoh **KARTU CERITA**, kotak kuning **Mengapa jawabannya seperti ini?**, dan tombol kuning **Siap, Mulai Main!**.
 - **Antarmuka Guru:** Mengikuti `ClassroomDetail.jsx` (Tab 4 & Tab 5) di dalam `TeacherSidebarLayout` + `ClassroomDetailHeader`, menggunakan font **Inter** untuk tabel padat, progress bar ringkas, badge peringkat `#1/#2/#3`, dan *empty state* dengan kode kelas.
 
 ---
@@ -71,4 +79,4 @@ Fitur **F09** membangun pemantauan progres belajar dan papan skor (*leaderboard*
 ## 5. Logic Frontend & Compatibility
 
 - **Next.js 16 Cache Components:** Keempat halaman dinamis (`/student/progress`, `/student/leaderboard`, `/teacher/classrooms/[id]/progress`, `/teacher/classrooms/[id]/leaderboard`) membungkus pembacaan sesi/database di dalam `<Suspense>` agar kompatibel dengan *Partial Prerendering* (`◐`).
-- **Portal Modal:** Modal detail riwayat siswa pada `StudentProgressMatrix` dirender menggunakan `createPortal(..., document.body)` agar terbebas dari *stacking context* tabel/header.
+- **Portal Modal:** Modal detail riwayat siswa pada `StudentProgressMatrix` dan modal panduan pada `LevelGuideModal` dirender menggunakan `createPortal(..., document.body)` agar terbebas dari *stacking context* tabel/header.

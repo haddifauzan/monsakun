@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   DndContext,
@@ -16,6 +16,7 @@ import {
 } from "@dnd-kit/core";
 import {
   AlertCircle,
+  BookOpen,
   Check,
   GripVertical,
   Loader2,
@@ -29,6 +30,7 @@ import { MultiplySticker, PlusSticker } from "@/components/common/kawaii-sticker
 import { AnswerSlotZone } from "@/components/gameplay/answer-slot-zone";
 import { SentenceCardTray } from "@/components/gameplay/sentence-card-tray";
 import { HintPopupModal } from "@/components/gameplay/hint-popup-modal";
+import { LevelGuideModal } from "@/components/gameplay/level-guide-modal";
 import {
   FeedbackOverlay,
   IncorrectFeedbackBanner,
@@ -74,8 +76,31 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
 
   const [liveTotalScore, setLiveTotalScore] = useState(question.totalScore);
   const [liveCompleted, setLiveCompleted] = useState(question.isCompleted);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const shakeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const guideStorageKey = `monsakun_level_guide_seen_${question.levelId}`;
+
+  useEffect(() => {
+    try {
+      const seen = window.localStorage.getItem(guideStorageKey);
+      if (!seen) {
+        const timer = setTimeout(() => setGuideOpen(true), 120);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }, [guideStorageKey]);
+
+  const handleCloseGuide = () => {
+    setGuideOpen(false);
+    try {
+      window.localStorage.setItem(guideStorageKey, "1");
+    } catch {
+      // Ignore storage access restrictions
+    }
+  };
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -320,6 +345,14 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
             Level {question.levelNumber} • Soal {question.questionPosition}/
             {question.totalInLevel}
           </span>
+          <button
+            type="button"
+            onClick={() => setGuideOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm transition-colors cursor-pointer"
+          >
+            <BookOpen className="w-4 h-4 text-brand-yellow" />
+            <span>Panduan Level</span>
+          </button>
           {liveCompleted && (
             <span className="px-3 py-1 rounded-full bg-brand-green text-brand-text font-bold text-sm">
               ✓ Pernah Selesai
@@ -457,6 +490,14 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
           </DragOverlay>
         </DndContext>
       </div>
+
+      {/* Level Guide Popup Modal */}
+      <LevelGuideModal
+        open={guideOpen}
+        levelNumber={question.levelNumber}
+        totalInLevel={question.totalInLevel}
+        onClose={handleCloseGuide}
+      />
 
       {/* Hint Popup Modal */}
       <HintPopupModal
