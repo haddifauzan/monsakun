@@ -35,7 +35,7 @@ export function StudentMenuGrid({
       href: playHref,
       disabled: !hasPublishedLevels,
       sticker: hasPublishedLevels ? (
-        <StarSticker className="w-[74px] h-[74px]" />
+        <ButterflySticker className="w-[74px] h-[74px]" />
       ) : (
         <MoonSticker className="w-[74px] h-[74px]" />
       ),
@@ -62,7 +62,7 @@ export function StudentMenuGrid({
         "bg-brand-green text-brand-text shadow-[0_4px_0_rgba(51,51,68,0.20)]",
       href: "/student/progress",
       disabled: false,
-      sticker: <ButterflySticker className="w-[74px] h-[74px]" />,
+      sticker: <StarSticker className="w-[74px] h-[74px]" />,
     },
     {
       id: "leaderboard",
