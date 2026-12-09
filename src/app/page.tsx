@@ -19,33 +19,33 @@ const PATTERN_SVG = encodeURIComponent(
 export default function LandingPage() {
   return (
     <div
-      className="min-h-screen flex flex-col justify-between text-white selection:bg-[#FFC928] selection:text-[#333344]"
+      className="min-h-screen flex flex-col justify-between overflow-x-clip text-white selection:bg-[#FFC928] selection:text-[#333344]"
       style={{
         backgroundImage: `url("data:image/svg+xml,${PATTERN_SVG}"), linear-gradient(180deg, #9B17AC 0%, #6827C7 55%, #438FE8 100%)`,
       }}
     >
       {/* Header */}
-      <header className="w-full max-w-7xl mx-auto px-6 sm:px-10 h-16 sm:h-20 flex items-center justify-between shrink-0">
+      <header className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-2 shrink-0">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 group focus:outline-none"
+          className="inline-flex items-center gap-2 sm:gap-2.5 group focus:outline-none shrink-0"
         >
-          <StarSticker className="w-9 h-9 transition-transform duration-200 group-hover:scale-110" />
-          <span className="font-bold text-2xl sm:text-[26px] tracking-wide text-white">
+          <StarSticker className="w-7 h-7 sm:w-9 sm:h-9 transition-transform duration-200 group-hover:scale-110" />
+          <span className="font-bold text-xl sm:text-[26px] tracking-wide text-white">
             MONSAKUN
           </span>
         </Link>
 
-        <nav className="flex items-center gap-3">
+        <nav className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
             href="/login"
-            className="inline-flex items-center justify-center rounded-full bg-[#9000FF]/90 hover:bg-[#591EB0] px-5 py-2.5 text-sm sm:text-base font-semibold text-white transition-colors"
+            className="inline-flex items-center justify-center rounded-full bg-[#9000FF]/90 hover:bg-[#591EB0] px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-base font-semibold text-white whitespace-nowrap transition-colors"
           >
             Masuk Guru
           </Link>
           <Link
             href="/join"
-            className="inline-flex items-center justify-center rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-5 py-2.5 text-sm sm:text-base font-bold text-[#333344] shadow-[0_3px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
+            className="inline-flex items-center justify-center rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-base font-bold text-[#333344] whitespace-nowrap shadow-[0_3px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
           >
             Gabung Kelas
           </Link>
@@ -53,28 +53,28 @@ export default function LandingPage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center justify-center px-6 sm:px-10 pb-8 pt-2">
+      <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-8 lg:px-10 pb-8 pt-2">
         {/* Hero Section */}
-        <section className="relative w-full max-w-7xl mx-auto text-center py-4 sm:py-7">
+        <section className="relative w-full max-w-7xl mx-auto text-center py-3 sm:py-7 lg:px-24">
           <HeroFloatingStickers />
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-bold leading-[1.08] tracking-tight text-white max-w-4xl mx-auto">
+          <h1 className="relative z-10 text-3xl sm:text-5xl lg:text-[62px] font-bold leading-[1.1] tracking-tight text-white max-w-4xl mx-auto">
             Susun Kartu, Buat Soal Cerita Matematika!
           </h1>
 
           {/* Kid-friendly Subtitle */}
-          <p className="mt-4 text-lg sm:text-xl text-white/95 max-w-3xl mx-auto leading-relaxed font-normal">
+          <p className="relative z-10 mt-3.5 sm:mt-4 text-base sm:text-lg lg:text-xl text-white/95 max-w-2xl mx-auto leading-relaxed font-normal">
             Yuk, berpetualang menyusun kartu cerita matematika yang seru! Pilih
             kartunya, pecahkan tantangannya, dan kumpulkan poin sebanyak-banyaknya
             bersama teman sekelasmu!
           </p>
 
           {/* Primary CTA */}
-          <div className="mt-7 flex justify-center">
+          <div className="relative z-10 mt-6 sm:mt-7 flex justify-center">
             <Link
               href="/join"
-              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-10 py-4 text-xl font-bold text-[#333344] shadow-[0_4px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-8 py-3.5 sm:px-10 sm:py-4 text-lg sm:text-xl font-bold text-[#333344] shadow-[0_4px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
             >
               <Play className="w-5 h-5 fill-[#333344]" />
               <span>Mulai</span>
