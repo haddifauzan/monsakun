@@ -8,7 +8,7 @@
 
 ## 1. Ringkasan Fitur
 
-Fitur **F09** membangun pemantauan progres belajar dan papan skor (*leaderboard*) berbasis kelas untuk kedua peran: **Siswa** (`/student/progress`, `/student/leaderboard`) dan **Guru** (tab **Progres** dan **Papan Skor** pada Detail Kelas `/teacher/classrooms/[id]/progress` serta `/teacher/classrooms/[id]/leaderboard`). Seluruh data progres dan peringkat dihitung dari basis data aktual (`question_progress`, `level_progress`, `attempts`, dan SQL view `classroom_leaderboard`). Selain itu, ditambahkan popup **Panduan Level (Level 1–5)** pada halaman permainan siswa untuk membantu pemahaman alur pengerjaan setiap level.
+Fitur **F09** membangun pemantauan progres belajar dan papan skor (*leaderboard*) berbasis kelas untuk kedua peran: **Siswa** (`/student/progress`, `/student/leaderboard`) dan **Guru** (tab **Progres** dan **Papan Skor** pada Detail Kelas `/teacher/classrooms/[id]/progress` serta `/teacher/classrooms/[id]/leaderboard`). Seluruh data progres dan peringkat dihitung dari basis data aktual (`question_progress`, `level_progress`, `attempts`, dan SQL view `classroom_leaderboard`). Selain itu, ditambahkan popup **Panduan Level (Level 1–5)** pada halaman permainan siswa, sistem **audio siswa (BGM & 10 variasi SFX konsisten)**, perbaikan tampilan responsif mobile pada dashboard siswa, dan perbaikan *hydration mismatch* `@dnd-kit/core`.
 
 ### Daftar File yang Dibuat / Diperbarui
 
@@ -28,7 +28,12 @@ Fitur **F09** membangun pemantauan progres belajar dan papan skor (*leaderboard*
 | **UI Component** | `src/components/classroom/student-progress-matrix.tsx` | Tabel matriks progres siswa × level (pencarian nama, urutkan poin/nama) & modal detail progres + riwayat percobaan per siswa |
 | **UI Component** | `src/components/classroom/leaderboard-table.tsx` | Tabel peringkat kelas untuk guru (`Peringkat`, `Nama Siswa`, `Total Poin`, `Soal Selesai`, `Total Percobaan`, `Selesai Terakhir`) |
 | **UI Component** | `src/components/gameplay/level-guide-modal.tsx` | Modal **Panduan Level (1–5)** berisi contoh soal + 3 slot jawaban benar terisi, kartu pengecoh, & penjelasan logika level |
-| **UI Component** | `src/components/gameplay/gameplay-board.tsx` | Integrasi popup `LevelGuideModal` (muncul otomatis 1× per level via `localStorage` & tombol **Panduan Level** di status bar atas) |
+| **UI Component** | `src/components/gameplay/gameplay-board.tsx` | Integrasi popup `LevelGuideModal` (muncul otomatis 1× per level via `localStorage`), tombol **Panduan Level**, efek suara gameplay, & `id` deterministik `useId()` pada `DndContext` |
+| **Audio Utility** | `src/lib/student-sound.ts` | Helper audio `playSound()`, `isSoundMuted()`, & `setSoundMuted()` (`localStorage` key `monsakun_student_sound_muted`) dengan 10 efek suara (`click`, `select`, `back`, `card-place`, `card-remove`, `locked`, `hint`, `wrong`, `correct`, `level-up`) |
+| **UI Component** | `src/components/student/student-sound-control.tsx` | Kontrol musik latar (`/sounds/bgm.mp3`, `BGM_VOLUME = 0.025`) dan tombol Mute/Unmute pada header siswa |
+| **UI Component** | `src/components/common/sound-link.tsx` | Pembungkus `Link` client agar halaman Server Component (Landing Page, `play`, `results`) tetap memutar SFX klik/kembali |
+| **UI Update** | `src/components/student/student-menu-grid.tsx`, `src/components/student/continue-playing-strip.tsx` | Penyesuaian responsif mobile (`whitespace-nowrap` tombol **Lihat Level**, judul level `break-words` tanpa terpotong `...`) & integrasi `playSound("click")` |
+| **Audio Assets** | `public/sounds/*.mp3` | `11` berkas `.mp3` aktif: `bgm.mp3`, `click.mp3`, `select.mp3`, `back.mp3`, `card-place.mp3`, `card-remove.mp3`, `locked.mp3`, `hint.mp3`, `wrong.mp3`, `correct.mp3`, `level-up.mp3` |
 
 ---
 
@@ -52,6 +57,14 @@ Fitur **F09** membangun pemantauan progres belajar dan papan skor (*leaderboard*
 1. Saat siswa pertama kali membuka soal di suatu level, `GameplayBoard` memeriksa `localStorage` (`monsakun_level_guide_seen_<levelId>`) dan otomatis membuka `LevelGuideModal`.
 2. Setelah siswa menekan **Siap, Mulai Main!**, **✕**, `Esc`, atau area luar modal, status terbaca disimpan ke `localStorage` sehingga popup tidak muncul berulang saat berpindah antar-soal di level yang sama.
 3. Siswa tetap dapat membuka kembali panduan kapan saja melalui tombol **Panduan Level** di baris status atas halaman permainan.
+
+### E. Sistem Audio Siswa (BGM & SFX)
+1. `StudentSoundControl` memutar musik latar `/sounds/bgm.mp3` secara berulang pada volume latar lembut (`BGM_VOLUME = 0.025`) setelah interaksi pengguna pertama, dan dapat dimatikan/dinyalakan lewat tombol audio di header (`localStorage`).
+2. `playSound()` di `src/lib/student-sound.ts` melakukan caching `HTMLAudioElement` dan mengelompokkan bunyi secara konsisten sesuai fungsi aksi:
+   - `click.mp3`: tombol aksi utama & dashboard (Landing Page, `Mulai Main!`, menu dashboard, `Pilih Soal`, nomor soal `1–10`, `Siap, Mulai Main!`, `Soal Berikutnya`).
+   - `select.mp3`: tombol pemilih/panel sekunder (navigasi sekunder, `Profil`, `Panduan Level`, `Coba Lagi`, detail hasil, toggle audio).
+   - `back.mp3`: seluruh tombol kembali/tutup (`StudentBackButton`, ikon `Home`, `Kembali ke Level`, `Beranda`, `Kembali ke Halaman Utama`, `Ganti kode kelas`, `Tutup Soal`, `Batal`, dan tombol tutup/backdrop modal).
+   - Gameplay: `card-place.mp3`, `card-remove.mp3`, `locked.mp3`, `hint.mp3` (tombol **Petunjuk**), `wrong.mp3`, `correct.mp3`, dan `level-up.mp3` (saat level selesai atau level baru terbuka).
 
 ---
 
@@ -78,5 +91,5 @@ Fitur **F09** membangun pemantauan progres belajar dan papan skor (*leaderboard*
 
 ## 5. Logic Frontend & Compatibility
 
-- **Next.js 16 Cache Components:** Keempat halaman dinamis (`/student/progress`, `/student/leaderboard`, `/teacher/classrooms/[id]/progress`, `/teacher/classrooms/[id]/leaderboard`) membungkus pembacaan sesi/database di dalam `<Suspense>` agar kompatibel dengan *Partial Prerendering* (`◐`).
+- **Next.js 16 Cache Components & Hydration:** Keempat halaman dinamis (`/student/progress`, `/student/leaderboard`, `/teacher/classrooms/[id]/progress`, `/teacher/classrooms/[id]/leaderboard`) membungkus pembacaan sesi/database di dalam `<Suspense>` agar kompatibel dengan *Partial Prerendering* (`◐`). Pada `GameplayBoard`, `<DndContext>` diberi `id` deterministik dari `useId()` agar atribut `aria-describedby` dari `@dnd-kit/core` identik antara server (SSR) dan client.
 - **Portal Modal:** Modal detail riwayat siswa pada `StudentProgressMatrix` dan modal panduan pada `LevelGuideModal` dirender menggunakan `createPortal(..., document.body)` agar terbebas dari *stacking context* tabel/header.

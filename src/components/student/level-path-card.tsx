@@ -255,7 +255,7 @@ export function StudentLevelPathList({ levels }: StudentLevelPathListProps) {
               isShaking={shakingLevelId === level.id}
               shakingQuestionId={shakingQuestionId}
               onToggle={() => {
-                playSound(isExpanded ? "back" : "select");
+                playSound(isExpanded ? "back" : "click");
                 setExpandedLevelId(isExpanded ? null : level.id);
               }}
               onLockedClick={() => handleLockedLevelClick(level)}
