@@ -6,6 +6,8 @@ import { Home } from "lucide-react";
 import { StarSticker } from "@/components/common/kawaii-stickers";
 import { MathBgTexture } from "@/components/common/math-bg-texture";
 import { StudentProfileModal } from "@/components/student/student-profile-modal";
+import { StudentSoundControl } from "@/components/student/student-sound-control";
+import { playSound } from "@/lib/student-sound";
 
 interface StudentShellLayoutProps {
   studentName: string;
@@ -37,6 +39,7 @@ export function StudentShellLayout({
         <div className="max-w-[1120px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
           <Link
             href="/student/dashboard"
+            onClick={() => playSound("back")}
             aria-label="MONSAKUN Beranda"
             className="inline-flex items-center gap-2 focus-visible:rounded-xl text-left group"
           >
@@ -47,9 +50,12 @@ export function StudentShellLayout({
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <StudentSoundControl />
+
             {showHomeButton && (
               <Link
                 href="/student/dashboard"
+                onClick={() => playSound("back")}
                 aria-label="Kembali ke Beranda Siswa"
                 className="w-12 h-12 rounded-full bg-white text-brand-primary-ink flex items-center justify-center shadow-[0_4px_0_rgba(51,51,68,0.20)] student-btn"
               >

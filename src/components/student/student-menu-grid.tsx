@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   BookSticker,
@@ -6,6 +8,7 @@ import {
   FlagSticker,
   TrophySticker,
 } from "@/components/common/kawaii-stickers";
+import { playSound } from "@/lib/student-sound";
 
 interface StudentMenuGridProps {
   hasPublishedLevels: boolean;
@@ -35,9 +38,9 @@ export function StudentMenuGrid({
       href: playHref,
       disabled: !hasPublishedLevels,
       sticker: hasPublishedLevels ? (
-        <CalculatorSticker className="w-[74px] h-[74px]" />
+        <CalculatorSticker className="w-14 h-14 sm:w-[74px] sm:h-[74px]" />
       ) : (
-        <BookSticker className="w-[74px] h-[74px]" />
+        <BookSticker className="w-14 h-14 sm:w-[74px] sm:h-[74px]" />
       ),
     },
     {
@@ -50,7 +53,7 @@ export function StudentMenuGrid({
         "bg-brand-blue text-white shadow-[0_4px_0_rgba(51,51,68,0.20)]",
       href: "/student/levels",
       disabled: false,
-      sticker: <FlagSticker className="w-[74px] h-[74px]" />,
+      sticker: <FlagSticker className="w-14 h-14 sm:w-[74px] sm:h-[74px]" />,
     },
     {
       id: "progress",
@@ -62,7 +65,7 @@ export function StudentMenuGrid({
         "bg-brand-green text-brand-text shadow-[0_4px_0_rgba(51,51,68,0.20)]",
       href: "/student/progress",
       disabled: false,
-      sticker: <ChartSticker className="w-[74px] h-[74px]" />,
+      sticker: <ChartSticker className="w-14 h-14 sm:w-[74px] sm:h-[74px]" />,
     },
     {
       id: "leaderboard",
@@ -74,21 +77,21 @@ export function StudentMenuGrid({
         "bg-brand-coral text-white shadow-[0_4px_0_rgba(51,51,68,0.20)]",
       href: "/student/leaderboard",
       disabled: false,
-      sticker: <TrophySticker className="w-[74px] h-[74px]" />,
+      sticker: <TrophySticker className="w-14 h-14 sm:w-[74px] sm:h-[74px]" />,
     },
   ];
 
   return (
     <section
       aria-label="Menu Utama Siswa"
-      className="bg-white rounded-[32px] p-5 sm:p-8 shadow-[0_6px_0_rgba(51,51,68,0.12)] border-2 border-brand-border"
+      className="bg-white rounded-[32px] p-4 sm:p-8 shadow-[0_6px_0_rgba(51,51,68,0.12)] border-2 border-brand-border"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         {tiles.map((tile) => {
           const content = (
             <>
               <div
-                className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full ${tile.discBg} flex items-center justify-center shrink-0 transition-transform duration-150 ${
+                className={`w-20 h-20 sm:w-28 sm:h-28 rounded-full ${tile.discBg} flex items-center justify-center shrink-0 transition-transform duration-150 ${
                   tile.disabled ? "" : "group-hover:scale-105"
                 }`}
               >
@@ -96,14 +99,14 @@ export function StudentMenuGrid({
               </div>
 
               <div className="flex-1 min-w-0">
-                <h2 className="text-2xl sm:text-[26px] font-bold text-brand-text leading-tight">
+                <h2 className="text-xl sm:text-[26px] font-bold text-brand-text leading-tight">
                   {tile.title}
                 </h2>
-                <p className="text-base text-brand-muted-strong mt-1 mb-3.5 leading-snug">
+                <p className="text-sm sm:text-base text-brand-muted-strong mt-1 mb-3 sm:mb-3.5 leading-snug">
                   {tile.subtitle}
                 </p>
                 <span
-                  className={`inline-flex items-center justify-center h-11 px-6 rounded-full font-bold text-[19px] ${tile.btnClass}`}
+                  className={`inline-flex items-center justify-center min-h-11 py-1.5 px-4 sm:px-6 rounded-full font-bold text-base sm:text-[19px] leading-tight whitespace-nowrap ${tile.btnClass}`}
                 >
                   {tile.cta}
                 </span>
@@ -116,7 +119,7 @@ export function StudentMenuGrid({
               <div
                 key={tile.id}
                 aria-disabled="true"
-                className="text-left p-5 sm:p-6 rounded-[24px] bg-brand-disabled/40 border-2 border-brand-border flex items-center gap-5 min-h-[132px] opacity-80 cursor-not-allowed"
+                className="text-left p-4 sm:p-6 rounded-[24px] bg-brand-disabled/40 border-2 border-brand-border flex items-center gap-4 sm:gap-5 min-h-[120px] sm:min-h-[132px] opacity-80 cursor-not-allowed"
               >
                 {content}
               </div>
@@ -127,7 +130,8 @@ export function StudentMenuGrid({
             <Link
               key={tile.id}
               href={tile.href}
-              className="group text-left p-5 sm:p-6 rounded-[24px] bg-white border-2 border-brand-border hover:border-brand-primary hover:-translate-y-1 transition-all flex items-center gap-5 min-h-[132px] shadow-sm hover:shadow-[0_6px_0_rgba(51,51,68,0.12)]"
+              onClick={() => playSound("click")}
+              className="group text-left p-4 sm:p-6 rounded-[24px] bg-white border-2 border-brand-border hover:border-brand-primary hover:-translate-y-1 transition-all flex items-center gap-4 sm:gap-5 min-h-[120px] sm:min-h-[132px] shadow-sm hover:shadow-[0_6px_0_rgba(51,51,68,0.12)]"
             >
               {content}
             </Link>

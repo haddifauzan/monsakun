@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Check, CircleDot, Lock } from "lucide-react";
 import type { StudentLevelQuestionItem } from "@/lib/student-progress";
+import { playSound } from "@/lib/student-sound";
 
 interface QuestionNumberGridProps {
   levelNumber: number;
@@ -82,6 +83,7 @@ export function QuestionNumberGrid({
             <Link
               key={question.levelQuestionId}
               href={`/student/play/${question.levelQuestionId}`}
+              onClick={() => playSound("select")}
               className={`h-14 min-w-[168px] px-4 rounded-2xl border-2 font-bold text-lg flex items-center gap-3 transition-all shadow-sm ${cardTone}`}
             >
               <span

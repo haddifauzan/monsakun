@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Check, GripVertical, Lightbulb, Play, X } from "lucide-react";
+import { playSound } from "@/lib/student-sound";
 import {
   LightbulbSticker,
   MinusSticker,
@@ -174,7 +175,10 @@ export function LevelGuideModal({
       aria-modal="true"
       aria-labelledby="level-guide-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) {
+          playSound("back");
+          onClose();
+        }
       }}
     >
       <div className="w-full max-w-3xl bg-white rounded-[28px] overflow-hidden shadow-[0_8px_0_rgba(51,51,68,0.18)] border-2 border-brand-border animate-pop-in my-auto max-h-[92vh] flex flex-col font-sans text-brand-text">
@@ -199,7 +203,10 @@ export function LevelGuideModal({
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => {
+              playSound("back");
+              onClose();
+            }}
             aria-label="Tutup panduan level"
             className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
@@ -315,7 +322,10 @@ export function LevelGuideModal({
             </p>
             <button
               type="button"
-              onClick={onClose}
+              onClick={() => {
+                playSound("click");
+                onClose();
+              }}
               className="h-12 sm:h-13 px-7 rounded-full bg-brand-yellow text-brand-text font-bold text-lg inline-flex items-center justify-center gap-2 shadow-[0_4px_0_rgba(51,51,68,0.20)] student-btn cursor-pointer shrink-0"
             >
               <Play className="w-5 h-5 fill-current" />

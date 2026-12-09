@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { Play } from "lucide-react";
 import type { ContinuePlayingTarget } from "@/lib/student-progress";
+import { playSound } from "@/lib/student-sound";
 
 interface ContinuePlayingStripProps {
   publishedLevelsCount: number;
@@ -72,7 +75,7 @@ export function ContinuePlayingStrip({
               {continueTarget.questionPosition} dari{" "}
               {continueTarget.levelTotalCount}
             </p>
-            <p className="text-xl font-bold text-brand-text truncate">
+            <p className="text-base sm:text-xl font-bold text-brand-text leading-snug break-words">
               {continueTarget.levelTitle}
             </p>
             <div className="mt-2 flex items-center gap-3 max-w-sm">
@@ -97,6 +100,7 @@ export function ContinuePlayingStrip({
 
         <Link
           href={ctaHref}
+          onClick={() => playSound("click")}
           className="h-14 px-7 rounded-full bg-brand-yellow text-brand-text font-bold text-xl inline-flex items-center justify-center gap-2 shadow-[0_4px_0_rgba(51,51,68,0.20)] student-btn shrink-0"
         >
           <Play className="w-5 h-5 fill-current" />

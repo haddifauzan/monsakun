@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { ArrowRight, Check, FileText, Layers, Lightbulb } from "lucide-react";
+import { playSound } from "@/lib/student-sound";
 import {
   ClipboardSticker,
   FlagSticker,
@@ -55,7 +56,10 @@ export function IncorrectFeedbackBanner({
         )}
         <button
           type="button"
-          onClick={onDismiss}
+          onClick={() => {
+            playSound("select");
+            onDismiss();
+          }}
           className="h-11 px-5 rounded-full bg-[#FFC928] text-[#333344] font-semibold text-base inline-flex items-center gap-2 shadow-[0_3px_0_#D9A400] hover:brightness-[1.03] active:translate-y-[2px] cursor-pointer"
         >
           <span>Coba Lagi</span>
@@ -145,6 +149,7 @@ export function FeedbackOverlay({
         <div className="flex flex-col sm:flex-row gap-3 mt-2">
           <Link
             href="/student/levels"
+            onClick={() => playSound("back")}
             className="flex-1 h-14 rounded-full border-2 border-brand-border bg-white text-brand-text font-bold text-lg inline-flex items-center justify-center gap-2 hover:bg-brand-bg transition-colors"
           >
             <Layers className="w-5 h-5" />
@@ -154,6 +159,7 @@ export function FeedbackOverlay({
           {nextLevelQuestionId && (
             <Link
               href={`/student/play/${nextLevelQuestionId}`}
+              onClick={() => playSound("click")}
               className="flex-1 h-14 rounded-full bg-brand-yellow text-brand-text font-bold text-lg inline-flex items-center justify-center gap-2 shadow-[0_4px_0_rgba(51,51,68,0.20)] student-btn"
             >
               <span>Soal Berikutnya</span>
@@ -165,6 +171,7 @@ export function FeedbackOverlay({
         <div className="mt-4">
           <Link
             href={`/student/results/${attemptId}`}
+            onClick={() => playSound("select")}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary-ink hover:underline"
           >
             <FileText className="w-4 h-4" />

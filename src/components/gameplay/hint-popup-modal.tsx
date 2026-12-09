@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Lightbulb, Loader2, X } from "lucide-react";
+import { playSound } from "@/lib/student-sound";
 
 interface HintPopupModalProps {
   open: boolean;
@@ -39,7 +40,10 @@ export function HintPopupModal({
       aria-modal="true"
       aria-labelledby="hint-modal-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) {
+          playSound("back");
+          onClose();
+        }
       }}
     >
       <div className="w-full max-w-[520px] bg-white rounded-[28px] overflow-hidden shadow-[0_6px_0_rgba(51,51,68,0.12)] border-2 border-brand-border animate-pop-in">
@@ -57,7 +61,10 @@ export function HintPopupModal({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => {
+              playSound("back");
+              onClose();
+            }}
             aria-label="Tutup petunjuk"
             className="w-11 h-11 rounded-full bg-white text-brand-text flex items-center justify-center hover:bg-brand-bg transition-colors cursor-pointer"
           >
@@ -83,7 +90,10 @@ export function HintPopupModal({
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => {
+              playSound("back");
+              onClose();
+            }}
             className="w-full h-14 rounded-full bg-brand-yellow text-brand-text font-bold text-xl shadow-[0_4px_0_rgba(51,51,68,0.20)] student-btn cursor-pointer"
           >
             Mengerti

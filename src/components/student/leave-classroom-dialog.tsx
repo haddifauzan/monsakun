@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, LogOut } from "lucide-react";
+import { playSound } from "@/lib/student-sound";
 
 interface LeaveClassroomDialogProps {
   classroomName: string;
@@ -37,7 +38,10 @@ export function LeaveClassroomDialog({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          playSound("select");
+          setOpen(true);
+        }}
         className={
           triggerClassName ||
           "inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#F45B5B] px-5 py-2.5 text-sm font-bold text-[#C93636] hover:bg-[#FDE0E0]/60 transition-colors cursor-pointer"
@@ -70,7 +74,10 @@ export function LeaveClassroomDialog({
             <div className="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  playSound("back");
+                  setOpen(false);
+                }}
                 disabled={loading}
                 className="rounded-full border border-slate-200 px-5 py-2.5 text-sm font-semibold text-[#333344] hover:bg-slate-50 transition-colors cursor-pointer"
               >

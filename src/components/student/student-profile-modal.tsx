@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { User, X } from "lucide-react";
 import { StarSticker } from "@/components/common/kawaii-stickers";
 import { LeaveClassroomDialog } from "@/components/student/leave-classroom-dialog";
+import { playSound } from "@/lib/student-sound";
 
 interface StudentProfileModalProps {
   name: string;
@@ -27,7 +28,10 @@ export function StudentProfileModal({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          playSound("select");
+          setOpen(true);
+        }}
         aria-label="Profil Siswa"
         className="h-12 px-3 sm:px-4 rounded-full bg-white text-brand-text flex items-center gap-2 shadow-[0_4px_0_rgba(51,51,68,0.20)] student-btn cursor-pointer"
       >
@@ -48,6 +52,7 @@ export function StudentProfileModal({
             aria-labelledby="student-profile-title"
             onClick={(e) => {
               if (e.target === e.currentTarget) {
+                playSound("back");
                 setOpen(false);
               }
             }}
@@ -64,7 +69,10 @@ export function StudentProfileModal({
                 </h2>
                 <button
                   type="button"
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    playSound("back");
+                    setOpen(false);
+                  }}
                   aria-label="Tutup profil"
                   className="w-9 h-9 rounded-full bg-[#F7F5FC] hover:bg-[#E9DEFA] flex items-center justify-center text-[#333344] transition-colors cursor-pointer"
                 >

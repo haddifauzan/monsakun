@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SoundLink } from "@/components/common/sound-link";
 import { Play } from "lucide-react";
 import {
   PencilSticker,
@@ -26,29 +26,31 @@ export default function LandingPage() {
     >
       {/* Header */}
       <header className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-2 shrink-0">
-        <Link
+        <SoundLink
           href="/"
+          sound="select"
           className="inline-flex items-center gap-2 sm:gap-2.5 group focus:outline-none shrink-0"
         >
           <StarSticker className="w-7 h-7 sm:w-9 sm:h-9 transition-transform duration-200 group-hover:scale-110" />
           <span className="font-bold text-xl sm:text-[26px] tracking-wide text-white">
             MONSAKUN
           </span>
-        </Link>
+        </SoundLink>
 
         <nav className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <Link
+          <SoundLink
             href="/login"
+            sound="select"
             className="inline-flex items-center justify-center rounded-full bg-[#9000FF]/90 hover:bg-[#591EB0] px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-base font-semibold text-white whitespace-nowrap transition-colors"
           >
             Masuk Guru
-          </Link>
-          <Link
+          </SoundLink>
+          <SoundLink
             href="/join"
             className="inline-flex items-center justify-center rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-base font-bold text-[#333344] whitespace-nowrap shadow-[0_3px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
           >
             Gabung Kelas
-          </Link>
+          </SoundLink>
         </nav>
       </header>
 
@@ -72,13 +74,13 @@ export default function LandingPage() {
 
           {/* Primary CTA */}
           <div className="relative z-10 mt-6 sm:mt-7 flex justify-center">
-            <Link
+            <SoundLink
               href="/join"
               className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-8 py-3.5 sm:px-10 sm:py-4 text-lg sm:text-xl font-bold text-[#333344] shadow-[0_4px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
             >
               <Play className="w-5 h-5 fill-[#333344]" />
               <span>Mulai</span>
-            </Link>
+            </SoundLink>
           </div>
         </section>
 

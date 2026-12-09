@@ -8,6 +8,7 @@ import type {
 } from "@/lib/student-progress";
 import { BookSticker, StarSticker } from "@/components/common/kawaii-stickers";
 import { QuestionNumberGrid } from "@/components/student/question-number-grid";
+import { playSound } from "@/lib/student-sound";
 
 interface LevelPathCardProps {
   level: StudentLevelPathItem;
@@ -195,6 +196,7 @@ export function StudentLevelPathList({ levels }: StudentLevelPathListProps) {
   };
 
   const handleLockedLevelClick = (level: StudentLevelPathItem) => {
+    playSound("locked");
     if (shakeTimerRef.current) clearTimeout(shakeTimerRef.current);
     setShakingLevelId(level.id);
     setShakingQuestionId(null);
@@ -205,6 +207,7 @@ export function StudentLevelPathList({ levels }: StudentLevelPathListProps) {
   };
 
   const handleLockedQuestionClick = (question: StudentLevelQuestionItem) => {
+    playSound("locked");
     if (shakeTimerRef.current) clearTimeout(shakeTimerRef.current);
     setShakingQuestionId(question.levelQuestionId);
     setShakingLevelId(null);
@@ -251,9 +254,10 @@ export function StudentLevelPathList({ levels }: StudentLevelPathListProps) {
               isExpanded={isExpanded}
               isShaking={shakingLevelId === level.id}
               shakingQuestionId={shakingQuestionId}
-              onToggle={() =>
-                setExpandedLevelId(isExpanded ? null : level.id)
-              }
+              onToggle={() => {
+                playSound(isExpanded ? "back" : "select");
+                setExpandedLevelId(isExpanded ? null : level.id);
+              }}
               onLockedClick={() => handleLockedLevelClick(level)}
               onLockedQuestionClick={handleLockedQuestionClick}
             />

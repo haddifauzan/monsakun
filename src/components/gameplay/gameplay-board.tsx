@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   DndContext,
@@ -27,6 +27,7 @@ import type {
   StudentPlayQuestionData,
 } from "@/lib/student-gameplay";
 import { MultiplySticker, PlusSticker } from "@/components/common/kawaii-stickers";
+import { playSound } from "@/lib/student-sound";
 import { AnswerSlotZone } from "@/components/gameplay/answer-slot-zone";
 import { SentenceCardTray } from "@/components/gameplay/sentence-card-tray";
 import { HintPopupModal } from "@/components/gameplay/hint-popup-modal";
@@ -54,6 +55,7 @@ type FeedbackState = CorrectFeedbackState | { type: "incorrect" } | null;
 
 export function GameplayBoard({ question }: GameplayBoardProps) {
   const router = useRouter();
+  const dndContextId = useId();
   const slotCount = Math.max(1, question.requiredSlots || 3);
 
   const [slots, setSlots] = useState<(string | null)[]>(() =>
@@ -153,6 +155,7 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
     });
 
     setSelectedCardId(null);
+    playSound("card-place");
     const card = cardMap.get(cardId);
     if (card) {
       setAnnouncement(
@@ -196,6 +199,7 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
     setSelectedCardId(null);
     setFeedback(null);
     setNetworkError(null);
+    playSound("card-remove");
     if (card) {
       setAnnouncement(`Kartu "${card.content}" dikembalikan ke baki kartu.`);
     }
@@ -207,6 +211,7 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
     setSelectedCardId(null);
     setFeedback(null);
     setNetworkError(null);
+    playSound("card-remove");
     setAnnouncement("Semua kotak jawaban dikosongkan.");
   };
 
@@ -274,6 +279,9 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
 
       if (data.isCorrect) {
         setLiveCompleted(true);
+        playSound(
+          data.levelCompleted || data.nextLevelUnlocked ? "level-up" : "correct"
+        );
         setFeedback({
           type: "correct",
           attemptId: data.attemptId,
@@ -286,6 +294,7 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
         setAnnouncement("Benar! Hebat! Soal ceritamu sudah tepat.");
         router.refresh();
       } else {
+        playSound("wrong");
         if (shakeTimerRef.current) clearTimeout(shakeTimerRef.current);
         setShaking(true);
         shakeTimerRef.current = setTimeout(() => setShaking(false), 320);
@@ -306,6 +315,7 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
   };
 
   const handleOpenHint = async () => {
+    playSound("hint");
     setHintModalOpen(true);
     if (hintText) return;
 
@@ -347,7 +357,10 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
           </span>
           <button
             type="button"
-            onClick={() => setGuideOpen(true)}
+            onClick={() => {
+              playSound("select");
+              setGuideOpen(true);
+            }}
             className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm transition-colors cursor-pointer"
           >
             <BookOpen className="w-4 h-4 text-brand-yellow" />
@@ -383,6 +396,7 @@ export function GameplayBoard({ question }: GameplayBoardProps) {
 
         {/* Main White Play Board */}
         <DndContext
+          id={dndContextId}
           sensors={sensors}
           collisionDetection={closestCenter}
           onDragStart={handleDragStart}

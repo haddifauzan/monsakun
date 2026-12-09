@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Layers, Lock } from "lucide-react";
 import { getStudentSession } from "@/lib/student-session";
 import { getPlayableLevelQuestionForStudent } from "@/lib/student-gameplay";
 import { BookSticker } from "@/components/common/kawaii-stickers";
+import { SoundLink } from "@/components/common/sound-link";
 import { StudentBackButton } from "@/components/student/student-back-button";
 import { GameplayBoard } from "@/components/gameplay/gameplay-board";
 
@@ -46,13 +46,14 @@ async function StudentPlayContent({
             Soal ini mungkin sudah dipindahkan atau belum dipublikasikan oleh
             gurumu.
           </p>
-          <Link
+          <SoundLink
             href="/student/levels"
+            sound="back"
             className="h-12 px-7 rounded-full bg-brand-yellow text-brand-text font-bold text-lg inline-flex items-center gap-2 shadow-[0_4px_0_rgba(51,51,68,0.20)] student-btn"
           >
             <Layers className="w-5 h-5" />
             <span>Kembali ke Daftar Level</span>
-          </Link>
+          </SoundLink>
         </div>
       ) : result.status === "locked" ? (
         <div className="bg-white rounded-[28px] p-10 text-center border-2 border-brand-border shadow-[0_6px_0_rgba(51,51,68,0.12)] flex flex-col items-center">
@@ -65,13 +66,14 @@ async function StudentPlayContent({
           <p className="text-base text-brand-muted-strong mt-1 mb-6">
             {result.message}
           </p>
-          <Link
+          <SoundLink
             href="/student/levels"
+            sound="back"
             className="h-12 px-7 rounded-full bg-brand-yellow text-brand-text font-bold text-lg inline-flex items-center gap-2 shadow-[0_4px_0_rgba(51,51,68,0.20)] student-btn"
           >
             <Layers className="w-5 h-5" />
             <span>Pilih Soal yang Terbuka</span>
-          </Link>
+          </SoundLink>
         </div>
       ) : (
         <GameplayBoard

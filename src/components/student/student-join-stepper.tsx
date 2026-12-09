@@ -17,6 +17,7 @@ import {
   TargetSticker,
 } from "@/components/common/kawaii-stickers";
 import { LeaveClassroomDialog } from "@/components/student/leave-classroom-dialog";
+import { playSound } from "@/lib/student-sound";
 
 const PATTERN_SVG = encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84" fill="none">
@@ -137,6 +138,7 @@ export function StudentJoinStepper({ activeSession }: StudentJoinStepperProps) {
       <header className="w-full max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between shrink-0">
         <Link
           href="/"
+          onClick={() => playSound("back")}
           className="inline-flex items-center gap-2.5 group focus:outline-none"
         >
           <StarSticker className="w-8 h-8 transition-transform duration-200 group-hover:scale-110" />
@@ -147,6 +149,7 @@ export function StudentJoinStepper({ activeSession }: StudentJoinStepperProps) {
 
         <Link
           href="/login"
+          onClick={() => playSound("select")}
           className="inline-flex items-center gap-1 text-sm sm:text-base font-medium text-white/90 hover:text-white underline underline-offset-4 transition-colors"
         >
           <span>Saya Guru</span>
@@ -188,6 +191,7 @@ export function StudentJoinStepper({ activeSession }: StudentJoinStepperProps) {
                 <div className="flex flex-col gap-3 pt-2">
                   <Link
                     href="/student/dashboard"
+                    onClick={() => playSound("click")}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FFC928] hover:bg-[#FFD34E] px-6 py-3.5 text-lg font-bold text-[#333344] shadow-[0_3px_0_#D9A400] active:translate-y-0.5 active:shadow-none transition-all"
                   >
                     <span>Lanjut Main</span>
@@ -267,6 +271,7 @@ export function StudentJoinStepper({ activeSession }: StudentJoinStepperProps) {
                 <div className="mt-6 text-center">
                   <Link
                     href="/"
+                    onClick={() => playSound("back")}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#A51BB4] hover:underline"
                   >
                     <ArrowLeft className="w-4 h-4" />
@@ -377,6 +382,7 @@ export function StudentJoinStepper({ activeSession }: StudentJoinStepperProps) {
                   <button
                     type="button"
                     onClick={() => {
+                      playSound("back");
                       setStep(1);
                       setError(null);
                     }}

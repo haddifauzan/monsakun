@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight, Check, Home, Layers, RotateCcw } from "lucide-react";
 import { getStudentSession } from "@/lib/student-session";
@@ -11,6 +10,7 @@ import {
   StarSticker,
   TrophySticker,
 } from "@/components/common/kawaii-stickers";
+import { SoundLink } from "@/components/common/sound-link";
 import { StudentBackButton } from "@/components/student/student-back-button";
 
 export const metadata: Metadata = {
@@ -48,13 +48,14 @@ async function StudentResultContent({
           <p className="text-base text-brand-muted-strong mt-1 mb-6">
             Data hasil ini tidak tersedia atau bukan milik sesimu.
           </p>
-          <Link
+          <SoundLink
             href="/student/levels"
+            sound="back"
             className="h-12 px-7 rounded-full bg-brand-yellow text-brand-text font-bold text-lg inline-flex items-center gap-2 shadow-[0_4px_0_rgba(51,51,68,0.20)] student-btn"
           >
             <Layers className="w-5 h-5" />
             <span>Kembali ke Daftar Level</span>
-          </Link>
+          </SoundLink>
         </div>
       </div>
     );
@@ -182,17 +183,19 @@ async function StudentResultContent({
         {/* Action Buttons */}
         <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
           {result.isCorrect && result.nextLevelQuestionId && (
-            <Link
+            <SoundLink
               href={`/student/play/${result.nextLevelQuestionId}`}
+              sound="click"
               className="h-14 px-8 rounded-full bg-brand-yellow text-brand-text font-bold text-lg inline-flex items-center justify-center gap-2 shadow-[0_4px_0_rgba(51,51,68,0.20)] student-btn"
             >
               <span>Soal Berikutnya</span>
               <ArrowRight className="w-5 h-5" />
-            </Link>
+            </SoundLink>
           )}
 
-          <Link
+          <SoundLink
             href={`/student/play/${result.levelQuestionId}`}
+            sound="select"
             className={`h-14 px-7 rounded-full font-bold text-lg inline-flex items-center justify-center gap-2 ${
               result.isCorrect
                 ? "border-2 border-brand-border bg-white text-brand-text hover:bg-brand-bg transition-colors"
@@ -201,23 +204,25 @@ async function StudentResultContent({
           >
             <RotateCcw className="w-5 h-5" />
             <span>{result.isCorrect ? "Mainkan Lagi" : "Coba Lagi"}</span>
-          </Link>
+          </SoundLink>
 
-          <Link
+          <SoundLink
             href="/student/levels"
+            sound="back"
             className="h-14 px-7 rounded-full border-2 border-brand-border bg-white text-brand-text font-bold text-lg inline-flex items-center justify-center gap-2 hover:bg-brand-bg transition-colors"
           >
             <Layers className="w-5 h-5" />
             <span>Kembali ke Level</span>
-          </Link>
+          </SoundLink>
 
-          <Link
+          <SoundLink
             href="/student/dashboard"
+            sound="back"
             className="h-14 px-7 rounded-full border-2 border-brand-border bg-white text-brand-text font-bold text-lg inline-flex items-center justify-center gap-2 hover:bg-brand-bg transition-colors"
           >
             <Home className="w-5 h-5" />
             <span>Beranda</span>
-          </Link>
+          </SoundLink>
         </div>
       </div>
     </div>
