@@ -8,7 +8,7 @@ import { StudentBackButton } from "@/components/student/student-back-button";
 import { LeaderboardPodium } from "@/components/student/leaderboard-podium";
 
 export const metadata: Metadata = {
-  title: "Papan Skor Kelas — MONSAKUN",
+  title: "Papan Skor Kelas - MONSAKUN",
   description: "Lihat peringkat poin teman-teman sekelasmu di MONSAKUN.",
 };
 

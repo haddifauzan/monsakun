@@ -13,7 +13,7 @@ import { StudentBackButton } from "@/components/student/student-back-button";
 import { AttemptHistoryList } from "@/components/student/attempt-history-list";
 
 export const metadata: Metadata = {
-  title: "Progresku — MONSAKUN",
+  title: "Progresku - MONSAKUN",
   description:
     "Pantau total poin, kemajuan setiap level, dan riwayat pengerjaan soal MONSAKUN milikmu.",
 };

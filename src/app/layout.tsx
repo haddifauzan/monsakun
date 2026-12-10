@@ -16,9 +16,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "MONSAKUN — Game Edukasi Matematika Problem Posing",
+  title: "MONSAKUN - Game Edukasi Matematika Problem Posing",
   description:
-    "Platform permainan edukasi matematika berbasis penyusunan kartu cerita untuk siswa SD kelas 4, 5, dan 6.",
+    "Platform permainan edukasi matematika berbasis penyusunan kartu cerita untuk siswa SD.",
+  icons: {
+    icon: "/stickers/star.png",
+    apple: "/stickers/star.png",
+  },
 };
 
 export default function RootLayout({

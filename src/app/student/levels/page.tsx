@@ -8,7 +8,7 @@ import { StudentBackButton } from "@/components/student/student-back-button";
 import { StudentLevelPathList } from "@/components/student/level-path-card";
 
 export const metadata: Metadata = {
-  title: "Pilih Level — MONSAKUN",
+  title: "Pilih Level - MONSAKUN",
   description:
     "Pilih level dan selesaikan soal cerita MONSAKUN secara berurutan.",
 };

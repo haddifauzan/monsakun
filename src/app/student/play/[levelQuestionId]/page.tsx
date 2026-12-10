@@ -10,7 +10,7 @@ import { StudentBackButton } from "@/components/student/student-back-button";
 import { GameplayBoard } from "@/components/gameplay/gameplay-board";
 
 export const metadata: Metadata = {
-  title: "Main MONSAKUN — Susun Kartu Cerita",
+  title: "Main MONSAKUN - Susun Kartu Cerita",
   description:
     "Susun 3 kartu kalimat menjadi soal cerita matematika yang cocok dengan rumus target.",
 };

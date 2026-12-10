@@ -13,7 +13,7 @@ import { ContinuePlayingStrip } from "@/components/student/continue-playing-stri
 import { StudentMenuGrid } from "@/components/student/student-menu-grid";
 
 export const metadata: Metadata = {
-  title: "Beranda Siswa — MONSAKUN",
+  title: "Beranda Siswa - MONSAKUN",
   description:
     "Pilih level, lanjutkan menyusun soal cerita matematika, dan pantau poin kelasmu di MONSAKUN.",
 };

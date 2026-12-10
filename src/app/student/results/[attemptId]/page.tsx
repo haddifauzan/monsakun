@@ -14,7 +14,7 @@ import { SoundLink } from "@/components/common/sound-link";
 import { StudentBackButton } from "@/components/student/student-back-button";
 
 export const metadata: Metadata = {
-  title: "Hasil Pengerjaan — MONSAKUN",
+  title: "Hasil Pengerjaan - MONSAKUN",
   description:
     "Lihat ringkasan hasil pengerjaan dan susunan kartu ceritamu di MONSAKUN.",
 };
